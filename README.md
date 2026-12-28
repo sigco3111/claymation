@@ -22,6 +22,15 @@ Claude Code, Codex, Cursor와 [여러 다른 도구](https://github.com/vercel-l
 
 [테스트 실행](evals/README.md)에서 장면 하나에 에이전트가 3분에서 21분쯤 걸렸습니다. 실패한 실행도 포함해 전부 공개돼 있습니다.
 
+## 스크린샷
+
+배포된 한국어판([sigco3111.github.io/claymation](https://sigco3111.github.io/claymation/))에서 PC 화면으로 직접 캡처했습니다.
+
+| | |
+| --- | --- |
+| <img src="docs/shots/home.png" width="640" alt="한국어 랜딩: 무엇이든 그려 보세요. 점토가 되어 살아납니다."><br>**랜딩 · 그리기 앱** — 그린 것이 점토 생물이 되고, 연못·언덕·글자·종이 위에서 필름이 됩니다. | <img src="docs/shots/showcase.png" width="640" alt="필름 페이지: 문장 하나에서 나온 작품들"><br>**필름 페이지** — 문장 하나로 나온 작품과 손으로 다듬은 작품, 각 작품의 원문 프롬프트. |
+| <img src="docs/shots/playground.png" width="640" alt="플레이그라운드: 코드를 고치면 점토 장면이 다시 빚어집니다"><br>**플레이그라운드** — 장면 코드를 고치면 오른쪽 미리보기가 다시 빚습니다. | <img src="docs/shots/pad-hop.png" width="640" alt="패드 홉: 점토 개구리 게임"><br>**패드 홉** — 수련잎을 디디며 연못을 건너는 미니 게임. |
+
 ## 함께 들어 있는 장면 네 편
 
 | | |
