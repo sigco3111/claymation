@@ -34,7 +34,7 @@ function safe(v) { try { return JSON.stringify(v, (k, x) => (typeof x === 'numbe
 
 // Called by every loop in the scene. The beat only comes round when nothing is hogging the page.
 let beat = performance.now(), rounds = 0; setInterval(() => { beat = performance.now(); }, 200);
-window.__round = () => { if (++rounds % 512 === 0 && performance.now() - beat > 9000) { beat = performance.now(); throw new Error('Stopped: a loop here has been going for 9 seconds. Does it ever end?'); } };
+window.__round = () => { if (++rounds % 512 === 0 && performance.now() - beat > 9000) { beat = performance.now(); throw new Error('멈췄어요. 이 루프가 9초째 돌고 있습니다. 끝이 있나요?'); } };
 
 let stage = null, broken = false;
 // An error after the scene has mounted (in update() or resize()) would otherwise repeat on every frame: report it
@@ -89,7 +89,7 @@ async function run(code, { params = '', onReport = () => {} } = {}) {
 // The scene as a 3D model with its loop as stop-motion keys, for Blender, a game engine or an AR viewer.
 // Exporting poses the scene at every frame, so it is put back on the frame it was showing afterwards.
 async function exportGLB(name = 'clay') {
-  if (!stage) throw new Error('no scene on screen');
+  if (!stage) throw new Error('화면에 장면이 없습니다');
   const { toGLB } = await import('../lib/clayexport.js');
   const t = stage.clock.real;
   try { return await toGLB(stage.scene, { stage, name }); } finally { stage.shoot(t); }

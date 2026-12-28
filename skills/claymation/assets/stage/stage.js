@@ -87,7 +87,7 @@ export async function mountStage({ scene, canvas, params = new URLSearchParams()
   };
   raf = requestAnimationFrame(loop);
 
-  const label = () => { if (!button) return; button.textContent = playing ? '❚❚' : '▶'; button.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+  const label = () => { if (!button) return; button.textContent = playing ? '❚❚' : '▶'; button.setAttribute('aria-label', playing ? '일시정지' : '재생'); };
   const play = () => { playing = true; last = performance.now(); label(); };
   const pause = () => { playing = false; label(); };
   if (button && params.get('ui') !== '0') { button.hidden = false; button.onclick = () => (playing ? pause() : play()); label(); }

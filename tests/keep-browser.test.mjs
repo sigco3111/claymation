@@ -86,9 +86,9 @@ test('Show it to others copies a link that opens the same drawing, and points to
 test('the page stays muted after a reload when it was left muted, and can be unmuted again', { skip, timeout: 180000 }, async () => {
   const t = await page(), label = `document.querySelector('#sound').textContent`;
   const reload = async () => { await t.go(`http://127.0.0.1:${srv.address().port}/?again=${Math.random()}`); assert.ok((await t.until(`document.querySelector('#sound').onclick !== null`, 30000)) >= 0, 'the button works'); };
-  assert.equal(await t.js(label), 'Mute', 'the sound is on for a first visit');
-  await t.click('#sound'); assert.equal(await t.js(label), 'Unmute');
-  await reload(); assert.equal(await t.js(label), 'Unmute', 'still muted');
-  await t.click('#sound'); await reload(); assert.equal(await t.js(label), 'Mute', 'the sound is back on, and stays on');
+  assert.equal(await t.js(label), '소리 끄기', 'the sound is on for a first visit');
+  await t.click('#sound'); assert.equal(await t.js(label), '소리 켜기');
+  await reload(); assert.equal(await t.js(label), '소리 켜기', 'still muted');
+  await t.click('#sound'); await reload(); assert.equal(await t.js(label), '소리 끄기', 'the sound is back on, and stays on');
   assert.deepEqual(t.logs, []); await t.close();
 });

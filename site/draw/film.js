@@ -21,7 +21,7 @@ export async function studio(scene, { width, height, label }) {
   return {
     canvas, stage, still, pause,
     play() { pause(); let f = 0; const n = Math.round(stage.meta.seconds * stage.meta.fps); timer = setInterval(() => { if (!document.hidden) stage.shoot((f++ % n) / stage.meta.fps); }, 1000 / stage.meta.fps); },
-    picture: () => { still(); return new Promise((r, no) => canvas.toBlob((b) => (b ? r(b) : no(new Error('The picture did not come out. Try again.'))), 'image/png')); },
+    picture: () => { still(); return new Promise((r, no) => canvas.toBlob((b) => (b ? r(b) : no(new Error('그림이 나오지 않았어요. 다시 해 보세요.'))), 'image/png')); },
     film: (onProgress) => film(canvas, stage, onProgress),
     done() { pause(); stage.scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); }); renderer.dispose(); renderer.forceContextLoss(); },
   };
@@ -89,7 +89,7 @@ async function film(shown, stage, onProgress) {
       return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), ext: 'mp4' };
     }
     const type = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => window.MediaRecorder?.isTypeSupported(t));
-    if (!type) throw new Error('This browser cannot record video. Save a picture instead.');
+    if (!type) throw new Error('이 브라우저는 영상을 녹화할 수 없어요. 대신 그림으로 저장하세요.');
     const rec = new MediaRecorder(canvas.captureStream(FPS), { mimeType: type, videoBitsPerSecond: 9e6 }), parts = [];
     rec.ondataavailable = (e) => parts.push(e.data);
     const ended = new Promise((r) => { rec.onstop = r; });

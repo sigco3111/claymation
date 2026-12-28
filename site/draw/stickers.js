@@ -4,10 +4,10 @@
 import { COLORS, STICKER_NAMES as NAMES } from '../scenes/doodle.js';
 
 const $ = (s) => document.querySelector(s), { hypot, max, min, round, PI } = Math;
-const CALLED = { eyes: 'eyes', glasses: 'glasses', nose: 'nose', moustache: 'moustache', smile: 'mouth', ears: 'ears', tophat: 'top hat', bow: 'bow tie', star: 'star', heart: 'heart', shades: 'sunglasses', bunny: 'bunny ears', crown: 'crown', tie: 'tie', flower: 'flower', shoes: 'shoes', party: 'party hat', eye: 'one eye' };
+const CALLED = { eyes: '눈', glasses: '안경', nose: '코', moustache: '콧수염', smile: '입', ears: '귀', tophat: '신사 모자', bow: '나비넥타이', star: '별', heart: '하트', shades: '선글라스', bunny: '토끼귀', crown: '왕관', tie: '넥타이', flower: '꽃', shoes: '신발', party: '파티 모자', eye: '외눈' };
 const LIKES = { eyes: 'look', eye: 'look', glasses: 'look', shades: 'dance', tophat: 'bow', crown: 'bow', party: 'dance', bunny: 'hop', shoes: 'hop', bow: 'wave', tie: 'wave', star: 'hop', flower: 'dance' };       // what somebody does who is given one
 const INSTEAD = { tomato: 'pink', mustard: 'tomato', sky: 'mustard', pink: 'mustard', leaf: 'mustard', liquorice: 'bone', bone: 'pink', plum: 'mustard' };                    // a red heart does not show on a red cat
-const ICONS = { smaller: ['Smaller', 'M5 12h14'], bigger: ['Bigger', 'M5 12h14M12 5v14'], turn: ['Turn', 'M19 12a7 7 0 1 1-2.2-5.1M19 3.500v4h-4'], off: ['Take it off', 'M6 6l12 12M18 6L6 18'] };
+const ICONS = { smaller: ['작게', 'M5 12h14'], bigger: ['크게', 'M5 12h14M12 5v14'], turn: ['돌리기', 'M19 12a7 7 0 1 1-2.2-5.1M19 3.500v4h-4'], off: ['떼어내기', 'M6 6l12 12M18 6L6 18'] };
 
 export function stickerBox({ kit, canvas, toScreen, onSheet, unit, local, beings, birth, stand, did, note, say, begin, plop, squeak, refresh, room, calm, colour, last, full, crowd, remember, watch, finish, settle }) {
   const button = $('#box'), tray = $('#tray'), grip = $('#grip'), bench = $('.bench'), root = document.documentElement, { STICKERS, fitting } = kit;
@@ -19,7 +19,7 @@ export function stickerBox({ kit, canvas, toScreen, onSheet, unit, local, beings
   });
   root.style.setProperty('--sheet', sheetOf(null));
   const wear = (c) => { paint = c; root.style.setProperty('--sheet', sheetOf(c)); };
-  button.onclick = () => { const open = tray.hidden; tray.hidden = !open; button.setAttribute('aria-expanded', String(open)); button.lastElementChild.textContent = open ? 'Done' : 'Stickers'; begin(); let_(); wear(null); if (open && !beings.some((b) => b.d.stuck.length)) note('Drag one onto your clay.'); };
+  button.onclick = () => { const open = tray.hidden; tray.hidden = !open; button.setAttribute('aria-expanded', String(open)); button.lastElementChild.textContent = open ? '완료' : '스티커'; begin(); let_(); wear(null); if (open && !beings.some((b) => b.d.stuck.length)) note('점토 위로 하나 끌어다 놓으세요.'); };
 
   // ---- on somebody
   const coat = (b) => nameOf(b.d.coat);
@@ -34,7 +34,7 @@ export function stickerBox({ kit, canvas, toScreen, onSheet, unit, local, beings
     return d.nearest(...at, fit.size * 0.2);
   }
   function put(b, name, p) {
-    if (full(b)) { note('That is all it can carry. Undo one, or dress somebody else.'); return; }
+    if (full(b)) { note('더는 달 수 없어요. 하나 되돌리거나 다른 친구를 꾸며 주세요.'); return; }
     const { d } = b, fit = fitting(d, name), color = shade(b, name), op = { sticker: name, at: (p ? spot(d, name, p, fit) : fit.at).map(tidy), size: tidy(fit.size), turn: tidy(fit.turn), ...(color && { color }) }, foot = d.foot;
     b.guest = false; const s = d.stick({ ...op, color: COLORS[color] }); s.op = op; did(b, op); b.life.hold = null;
     s.pop = 0.4; settle(b, s, d.foot - foot); const like = LIKES[name]; b.after = like; plop(); if (calm.matches) { s.pop = 1; d.pose(); refresh(); }
@@ -44,7 +44,7 @@ export function stickerBox({ kit, canvas, toScreen, onSheet, unit, local, beings
   function whose(p, reach) { let best = null, gap = reach; for (const b of beings) { if (b.gone) continue; const [x, y] = local(b, p), [u, v] = b.d.nearest(x, y, 0), g = hypot(u - x, v - y); if (g < gap || (g === 0 && gap === 0)) { gap = g; best = b; } } return best; }
   // Nobody there: a star or a heart gets up by itself, and anything else comes with a lump of clay to wear it.
   function alone(name, [x, y]) {
-    if (crowd()) return note('Seven fit on the table. Undo one, or start a clean sheet.');
+    if (crowd()) return note('테이블에는 일곱 마리까지예요. 하나 되돌리거나 새 종이로 시작하세요.');
     const { line, color } = STICKERS[name], own = loose(name) && line, r = own ? 0.95 : 0.42, c = own ? paint ?? nameOf(color) : colour(), ring = own ? [...line, line[0]] : Array.from({ length: 28 }, (_, i) => [0.9 * Math.cos(i / 27 * PI * 2), Math.sin(i / 27 * PI * 2)]), low = min(...ring.map((q) => q[1])) * r;
     const b = birth([{ stroke: ring.map(([u, v]) => [tidy(x + u * r), tidy(max(y, -low) + v * r)]), color: c }], {}); stand(b, null); if (!own) put(b, name);
   }

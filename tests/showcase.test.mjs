@@ -37,7 +37,7 @@ test('the prompts are the real ones', () => {
 
 test('the committed pages are up to date (npm run showcase rebuilds them)', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'showcase-'));
-  execFileSync(process.execPath, [path.join(dir, 'build.mjs'), tmp], { env: { ...process.env, GITHUB_REPOSITORY: 'fournarin/claymation' } });
+  execFileSync(process.execPath, [path.join(dir, 'build.mjs'), tmp], { env: { ...process.env, GITHUB_REPOSITORY: 'sigco3111/claymation' } });
   for (const p of ['index.html', ...SCENES.map((s) => `${s.id}/index.html`)]) {
     assert.equal(fs.readFileSync(path.join(tmp, p), 'utf8'), fs.readFileSync(path.join(dir, p), 'utf8'), `${p} matches a fresh build`);
   }

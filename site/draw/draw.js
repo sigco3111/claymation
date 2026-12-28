@@ -36,7 +36,7 @@ const set = {
   },
 };
 const stage = await mountStage({ scene: set, canvas, maxPixels: 3.6e6 }).catch((e) => {
-  window.noClay(/webgl/i.test(e.message) ? 'This browser has WebGL turned off. The films below still play.' : 'Something went wrong. Reload to try again.');
+  window.noClay(/webgl/i.test(e.message) ? '이 브라우저는 WebGL이 꺼져 있어요. 아래 필름은 그대로 재생됩니다.' : '문제가 생겼어요. 새로 고치면 다시 해 볼 수 있어요.');
   throw e;
 });
 const refresh = () => { stage.renderer.shadowMap.needsUpdate = true; stage.redraw(); };
@@ -203,7 +203,7 @@ function rise() {
   for (const g of groups) {
     g.sort((a, b) => order.indexOf(a) - order.indexOf(b));                      // what was drawn last lies on top
     if (beings.length + rising.length < MOST || beings.some((b) => b.guest)) { raise(g); continue; }
-    wipe(g); note('Seven fit on the table. Undo one, or start a clean sheet.');            // nobody who is already here has to go for it
+    wipe(g); note('테이블에는 일곱 마리까지예요. 하나 되돌리거나 새 종이로 시작하세요.');            // nobody who is already here has to go for it
   }
 }
 const contrast = (name) => (name === 'liquorice' ? 'bone' : 'liquorice');
@@ -429,20 +429,21 @@ function look() {
 
 // ---- the tools
 const say = (t) => { $('#say').textContent = t; };
-function choose(name, quietly) { color = name; if (!quietly) { box.tint(name); chosen = picked = true; lifted = performance.now(); if (sheet.length) rest(); plop(); say(`${name} clay`); } for (const b of lumps.children) { b.setAttribute('aria-checked', String(b.dataset.color === name)); b.tabIndex = b.dataset.color === name ? 0 : -1; } doc.style.setProperty('--now', css(name)); layPalette(); refresh(); }
-for (const name of Object.keys(COLORS)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.color = name; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name); b.onclick = () => { begin(); choose(name); }; lumps.append(b); }
+const COLOUR_CALLED = { tomato: '토마토', mustard: '겨자', leaf: '잎', sky: '하늘', plum: '자두', pink: '분홍', bone: '아이보리', liquorice: '감초' };
+function choose(name, quietly) { color = name; if (!quietly) { box.tint(name); chosen = picked = true; lifted = performance.now(); if (sheet.length) rest(); plop(); say(`${COLOUR_CALLED[name] ?? name} 점토`); } for (const b of lumps.children) { b.setAttribute('aria-checked', String(b.dataset.color === name)); b.tabIndex = b.dataset.color === name ? 0 : -1; } doc.style.setProperty('--now', css(name)); layPalette(); refresh(); }
+for (const name of Object.keys(COLORS)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.color = name; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', COLOUR_CALLED[name] ?? name); b.onclick = () => { begin(); choose(name); }; lumps.append(b); }
 lumps.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = [...lumps.children], b = all[(all.findIndex((q) => q.dataset.color === color) + d + all.length) % all.length]; b.focus(); b.click(); });
 $('#undo').onclick = undo;
 $('#clear').onclick = () => { lieDown(); busyDrawing(); sheet.length = 0; inked.clear(); wipe(); if (!beings.length) return;
-  history = [{ cleared: { who: recipe(), guest: beings.map((b) => Boolean(b.guest)) } }]; for (const b of [...beings]) leave(b); store(); note('A clean sheet. Undo brings them back.'); plop(); if (tall > 3.3) moves.push(dolly(3.3)); refresh(); };
+  history = [{ cleared: { who: recipe(), guest: beings.map((b) => Boolean(b.guest)) } }]; for (const b of [...beings]) leave(b); store(); note('새 종이예요. 되돌리면 다시 나타납니다.'); plop(); if (tall > 3.3) moves.push(dolly(3.3)); refresh(); };
 addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !e.shiftKey && !e.target.closest('input, dialog')) { e.preventDefault(); undo(); } });
-const soundButton = $('#sound'), nameSound = () => { soundButton.textContent = soundOn() ? 'Mute' : 'Unmute'; };
+const soundButton = $('#sound'), nameSound = () => { soundButton.textContent = soundOn() ? '소리 끄기' : '소리 켜기'; };
 soundButton.onclick = () => { setSound(!soundOn()); nameSound(); }; nameSound();
 
 const recipe = () => beings.map(({ seed, ops }) => ({ seed, ops }));
 let keeper = null;                                   // keep.js, once it is here
 const store = () => { const who = recipe(); keeper?.drawnOn(); history.length = min(history.length, 200); window.history.replaceState(null, '', who.length ? '#' + encode(who) : location.pathname + location.search); sessionStorage.setItem('mine', location.hash); $('#keep').disabled = !who.length; $('#clear').disabled = !who.length; $('#undo').disabled = !history.length; tell(); };
-const HINTS = ['Your turn. Draw anything.', 'Pull its head. Poke its tummy.', 'Give it legs, or draw it a friend.', ''];
+const HINTS = ['이제 그려 보세요. 무엇이든 좋아요.', '머리를 잡아당겨 보세요. 배를 콕 찔러 보세요.', '다리를 그려 주거나, 친구를 그려 주세요.', ''];
 let noting = 0; const note = (t) => { clearTimeout(noting); $('#hint').textContent = t; say(t); noting = setTimeout(() => { noting = 0; tell(); }, 6000); };
 // Who leads the film: the last one drawn, unless it is a small thing beside somebody big. A link keeps the order it was sent with.
 const cast = (mine) => {
@@ -451,7 +452,7 @@ const cast = (mine) => {
   return mine;
 };
 const limbed = () => beings.some((b) => !b.guest && (b.d.pulls.length || b.d.pieces.some((p) => p.over)));
-const tell = () => { if (noting) return; const mine = history.length, at = doc.classList.contains('begun') || mine ? min(mine, 3) : 0; $('#hint').textContent = at === 2 && limbed() ? 'Now draw it a friend.' : HINTS[at]; };
+const tell = () => { if (noting) return; const mine = history.length, at = doc.classList.contains('begun') || mine ? min(mine, 3) : 0; $('#hint').textContent = at === 2 && limbed() ? '이제 친구를 그려 주세요.' : HINTS[at]; };
 const hush = () => { if (noting) { clearTimeout(noting); noting = 0; tell(); } };
 let begun = false; function begin() { if (begun) return; begun = true; doc.classList.add('begun'); }
 
@@ -484,9 +485,9 @@ $('#one').onclick = async () => {
     if (!calm.matches) for (let k = 3; k <= p.length; k += 5) { const l = { points: p, color: c, upTo: k }; inked.add(l); paint(); inked.delete(l); await new Promise((r) => setTimeout(r, 28)); }
     drawn(p, c); await new Promise((r) => setTimeout(r, calm.matches ? 0 : 160));
   }
-  drawingOne = false; $('#one').removeAttribute('aria-disabled'); say(`${name[0].toUpperCase()}${name.slice(1)} is on the table`);
+  drawingOne = false; $('#one').removeAttribute('aria-disabled'); say(`${name} 등장!`);
 };
-for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const el = $(b.dataset.copy); try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(el); b.textContent = 'Selected'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { const el = $(b.dataset.copy); try { await navigator.clipboard.writeText(el.textContent); b.textContent = '복사됨'; } catch { getSelection().selectAllChildren(el); b.textContent = '선택됨'; } setTimeout(() => { b.textContent = '복사'; }, 1600); };
 const films = new IntersectionObserver((list) => { for (const { target: v, isIntersecting } of list) { if (isIntersecting && !calm.matches) v.play().catch(() => {}); else v.pause(); } }, { threshold: 0.4 });
 for (const v of document.querySelectorAll('.films video')) films.observe(v);
 
@@ -494,13 +495,13 @@ for (const v of document.querySelectorAll('.films video')) films.observe(v);
 const cat = () => { const wide = canvas.clientWidth > canvas.clientHeight, x = wide ? 1.35 : 0.62, h = wide ? 1.4 : 1.02, path = $('#sketch path'), l = path.getTotalLength(); return Array.from({ length: 140 }, (_, i) => path.getPointAtLength(l * i / 139)).map((p) => [x + (p.x - 50) / 100 * h, (97 - p.y) / 100 * h]); };
 size(); choose(color, true);
 const [drawnBy, place, words] = location.hash.slice(1).split('.'), shared = decode(drawnBy), given = shared && place && { place, words: decodeURIComponent(words ?? '') };
-if (shared) { shared.forEach((w) => birth(w.ops, { seed: w.seed, quick: true })); fit(); begin(); store(); for (const b of beings) b.life.play('wave'); if (sessionStorage.getItem('mine') !== location.hash) note('Somebody made this for you. Draw one back.'); }
+if (shared) { shared.forEach((w) => birth(w.ops, { seed: w.seed, quick: true })); fit(); begin(); store(); for (const b of beings) b.life.play('wave'); if (sessionStorage.getItem('mine') !== location.hash) note('누군가 당신을 위해 이걸 만들었어요. 하나 그려서 답해 주세요.'); }
 else Promise.race([$('#sketch path').getAnimations?.()[0]?.finished, new Promise((r) => setTimeout(r, 1600))]).then(() => { if ($('#sketch') && !recipe().some((w) => w.seed === 46)) { birth([{ stroke: simplify(cat(), 0.004), color: 'tomato' }], { seed: 46 }).guest = true; $('#keep').disabled = false; if (!chosen) choose('sky', true); } });
 layPalette(); doc.classList.add('live'); sessionStorage.removeItem('again'); tell(); if (calm.matches) { for (const b of beings) b.life.step(); refresh(); }
 addEventListener('hashchange', () => { sculptOn(); const w = decode(location.hash.slice(1).split('.')[0]); if (w) { [...beings].forEach(leave); w.forEach((q) => birth(q.ops, { seed: q.seed, quick: true })); refresh(); } });
 
 // A graphics card short of memory can drop the whole table. The browser mostly gives it back; if not, start again: the drawing is in the address.
-canvas.addEventListener('webglcontextlost', () => setTimeout(() => { if (stage.renderer.getContext().isContextLost()) window.noClay('The clay went missing.'); }, 1500));
+canvas.addEventListener('webglcontextlost', () => setTimeout(() => { if (stage.renderer.getContext().isContextLost()) window.noClay('점토가 사라졌어요.'); }, 1500));
 let seen = true, open = false;
 const run = () => (seen && !open && !held ? stage.play() : stage.pause());
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(table); run();

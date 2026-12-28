@@ -6,29 +6,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dir = process.argv[2] || '_site';
-const [owner, name] = (process.env.GITHUB_REPOSITORY || 'fournarin/claymation').split('/');
+const [owner, name] = (process.env.GITHUB_REPOSITORY || 'sigco3111/claymation').split('/');
 const site = `https://${owner.toLowerCase()}.github.io/${name}/`;
 const repo = `https://github.com/${owner}/${name}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const PAGES = [
   { file: 'index.html', url: '', image: 'gallery/social-preview.jpg', badge: false,
-    title: 'claymation: draw something and it comes alive in clay',
-    desc: 'Draw on the page and your drawing stands up in clay. Made with claymation, a free clay kit for three.js that your coding agent can film with.' },
+    title: 'claymation: 그린 것이 점토가 되어 살아납니다',
+    desc: '페이지에 그리면 그림이 점토가 되어 일어납니다. 코딩 에이전트가 필름으로 만들 수 있는 three.js용 무료 클레이 킷, claymation.' },
   { file: 'games/pad-hop/index.html', url: 'games/pad-hop/', image: 'gallery/pad-hop-card.jpg', badge: true,
-    title: 'Pad Hop: a clay game you can play in your browser',
-    desc: 'Hop a clay frog across a drifting lily pond. Made with claymation, an open-source three.js skill for coding agents.' },
+    title: '패드 홉: 브라우저에서 바로 하는 점토 게임',
+    desc: '점토 개구리가 떠다니는 수련잎을 디디며 연못을 건넙니다. 코딩 에이전트용 three.js 오픈소스 스킬 claymation으로 만들었습니다.' },
   { file: 'stage/index.html', url: 'stage/', image: 'gallery/social-preview.jpg', badge: true,
-    title: 'A stop-motion clay scene, live in three.js',
-    desc: 'Made with claymation, an open-source agent skill that makes stop-motion clay scenes, web pages and games in three.js.' },
+    title: 'three.js에서 실시간으로 도는 스톱모션 점토 장면',
+    desc: 'three.js로 스톱모션 점토 장면과 웹 페이지, 게임을 만드는 오픈소스 에이전트 스킬 claymation으로 만들었습니다.' },
   { file: 'playground/index.html', url: 'playground/', image: 'gallery/social-preview.jpg', badge: false,
-    title: 'claymation playground: edit a clay scene live',
-    desc: 'Change the code of a stop-motion clay scene and watch it re-sculpt in your browser, then share it as a link.' },
+    title: 'claymation 플레이그라운드: 점토 장면을 실시간으로 고치기',
+    desc: '스톱모션 점토 장면의 코드를 고치면 브라우저에서 다시 빚어 보여줍니다. 링크로 공유할 수도 있습니다.' },
   { file: 'pages/landing/index.html', url: 'pages/landing/', image: 'gallery/social-preview.jpg', bar: true },
 ];
 
 const BADGE = `
-  <a class="cm-made" href="${repo}" target="_blank" rel="noopener">made with <b>claymation</b></a>
+  <a class="cm-made" href="${repo}" target="_blank" rel="noopener"><b>claymation</b>으로 만듦</a>
   <style>
     .cm-made { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50;
                font: 600 13px/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #4a3426; text-decoration: none;
@@ -42,7 +42,7 @@ const BADGE = `
 // The README's own snippet, so that there is one of it.
 const hero = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8').match(/```html\n([\s\S]*?)```/)[1];
 const BAR = `
-  <div class="cm-bar"><span>An example page made with <a href="${site}">claymation</a>.</span> <button type="button">Copy the island</button> <a href="${repo}/blob/main/skills/claymation/assets/pages/landing/index.html">See the whole page's code</a></div>
+  <div class="cm-bar"><span><a href="${site}">claymation</a>으로 만든 예제 페이지입니다.</span> <button type="button">섬 코드 복사</button> <a href="${repo}/blob/main/skills/claymation/assets/pages/landing/index.html">페이지 전체 코드 보기</a></div>
   <template id="cm-hero">${hero.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</template>
   <style>
     .cm-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 22px; padding: 8px 16px; background: #2b2422; color: #fbf5ea; font: 600 15px/1.4 system-ui, sans-serif; }
@@ -51,8 +51,8 @@ const BAR = `
   <script>
     document.querySelector('.cm-bar button').onclick = async (e) => {
       const b = e.target, code = document.getElementById('cm-hero').content.textContent;
-      try { await navigator.clipboard.writeText(code); b.textContent = 'Copied. Paste it into a page'; } catch { prompt('The code', code); }
-      setTimeout(() => { b.textContent = 'Copy the island'; }, 2600);
+      try { await navigator.clipboard.writeText(code); b.textContent = '복사했어요. 페이지에 붙여 넣으세요'; } catch { prompt('코드', code); }
+      setTimeout(() => { b.textContent = '섬 코드 복사'; }, 2600);
     };
   </script>
 `;

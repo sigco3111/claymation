@@ -29,7 +29,7 @@ const sources = {};   // example name -> its text, as fetched
 async function example(name) {
   if (!sources[name]) {
     const res = await fetch(`../scenes/${name}.js`, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`could not fetch the ${name} scene (${res.status})`);
+    if (!res.ok) throw new Error(`${name} 장면을 불러오지 못했어요 (${res.status})`);
     sources[name] = await res.text();
   }
   return sources[name];
@@ -44,7 +44,7 @@ async function fromHash() {
     if (h.get('code')) return { ...view, code: await unpack(h.get('code')) };
     if (EXAMPLES.includes(h.get('example'))) return { ...view, code: await example(h.get('example')) };
   } catch (err) {
-    toast('That link did not open: ' + err.message);
+    toast('링크를 열지 못했어요: ' + err.message);
   }
   const draft = store.get('draft');
   if (draft) return { ...view, code: draft };
@@ -98,7 +98,7 @@ const view = new EditorView({
     extensions: [
       runKeys, basicSetup, javascript(), syntaxHighlighting(clayHighlight), EditorState.tabSize.of(2),
       EditorView.lineWrapping,
-      EditorView.contentAttributes.of({ 'aria-label': 'Scene code' }),
+      EditorView.contentAttributes.of({ 'aria-label': '장면 코드' }),
       EditorView.updateListener.of((u) => {
         if (!u.docChanged || loading) return;
         clearTimeout(draftTimer);
@@ -140,7 +140,7 @@ function status(kind, message, where = null) {
   box.querySelector('.where')?.remove();
   if (where?.line) {
     const b = document.createElement('button');
-    b.className = 'where'; b.type = 'button'; b.textContent = `line ${where.line}`;
+    b.className = 'where'; b.type = 'button'; b.textContent = `${where.line}번째 줄`;
     b.onclick = () => { const l = view.state.doc.line(where.line); view.dispatch({ selection: { anchor: l.from }, scrollIntoView: true }); view.focus(); };
     box.querySelector('.msg').after(b);
   }
@@ -153,9 +153,9 @@ function log(level, text) {
   if ($('logs').childElementCount > 200) $('logs').firstChild.remove();
   $('logs').scrollTop = $('logs').scrollHeight;
   logCount++;
-  $('logs-toggle').textContent = `Console (${logCount})`;
+  $('logs-toggle').textContent = `콘솔 (${logCount})`;
 }
-function clearLogs() { $('logs').textContent = ''; logCount = 0; $('logs-toggle').textContent = 'Console'; }
+function clearLogs() { $('logs').textContent = ''; logCount = 0; $('logs-toggle').textContent = '콘솔'; }
 $('logs-toggle').onclick = () => {
   const open = $('logs').hidden;
   $('logs').hidden = !open;
@@ -211,7 +211,7 @@ function run() {
   saveLink();
 
   const next = document.createElement('iframe');
-  next.title = 'Scene preview';
+  next.title = '장면 미리보기';
   next.style.opacity = '0';
   next.src = `preview.html${new URL(import.meta.url).search}`;   // the frame of this release, see site/fresh.mjs
   box.append(next);
@@ -228,7 +228,7 @@ function run() {
   next.onload = async () => {
     if (id !== runId) return drop();
     const api = next.contentWindow.claymation;
-    if (!api) return failed('The preview could not load three.js. Check your connection and run again.');
+    if (!api) return failed('미리보기에서 three.js를 불러오지 못했어요. 연결을 확인하고 다시 실행하세요.');
     let mounted = false;
     const s = await api.run(guarded(code), {
       params: params(),
@@ -247,8 +247,8 @@ function run() {
           mounted = true;
           meta = r.meta;
           const kind = meta.loop ? `${meta.seconds} s loop` : `${meta.seconds} s`;
-          if (r.cut) { const t = `This piece is cut flat at the ${r.cut.sides.join(' and ')}: it is bigger than its box. Make the box bigger.`; status('error', t, r.cut); pointAt(r.cut.line, r.cut.col, t); } else
-          status('', `${kind} at ${meta.fps} fps · sculpted in ${(r.ms / 1000).toFixed(1)} s`);
+          if (r.cut) { const t = `이 조각은 ${r.cut.sides.join('·')}에서 평평하게 잘렸어요. 상자보다 큽니다. 상자를 키우세요.`; status('error', t, r.cut); pointAt(r.cut.line, r.cut.col, t); } else
+          status('', `${kind} · ${meta.fps}fps · 빚는 데 ${(r.ms / 1000).toFixed(1)}초`);
         }
       },
     });
@@ -269,7 +269,7 @@ function run() {
 // ---------------------------------------------------------------------------------------------------------------
 // Preview controls.
 
-function label() { $('play').textContent = playing ? '❚❚' : '▶'; $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+function label() { $('play').textContent = playing ? '❚❚' : '▶'; $('play').setAttribute('aria-label', playing ? '일시정지' : '재생'); }
 $('play').onclick = () => {
   if (!stage) return;
   playing = !playing;
@@ -325,16 +325,16 @@ $('snap').onclick = () => {
 $('glb').onclick = async () => {
   if (!frame || !stage) return;
   const btn = $('glb'), name = exampleOf(doc()) || 'my-scene';
-  btn.disabled = true; btn.textContent = 'Exporting…';
+  btn.disabled = true; btn.textContent = '내보내는 중…';
   try {
     const buf = await frame.contentWindow.claymation.exportGLB(name);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buf], { type: 'model/gltf-binary' }));
     a.download = `${name}.glb`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast(`Saved ${name}.glb (${(buf.byteLength / 1048576).toFixed(1)} MB). It opens in Blender, game engines and AR viewers.`, 3600);
+    toast(`${name}.glb (${(buf.byteLength / 1048576).toFixed(1)}MB)로 저장했어요. 블렌더, 게임 엔진, AR 뷰어에서 열립니다.`, 3600);
   } catch (err) {
-    toast('Could not export this scene: ' + err.message, 4000);
+    toast('이 장면을 내보내지 못했어요: ' + err.message, 4000);
   } finally {
     btn.disabled = false; btn.textContent = 'GLB';
   }
@@ -353,7 +353,7 @@ addEventListener('keydown', (e) => {
 $('example').onchange = async () => {
   const name = $('example').value;
   const current = doc();
-  if (!exampleOf(current) && current.trim() && !confirm(`Replace your code with the ${$('example').selectedOptions[0].text} scene? Your edits are not saved anywhere else.`)) {
+  if (!exampleOf(current) && current.trim() && !confirm(`${$('example').selectedOptions[0].text} 장면으로 코드를 바꿀까요? 지금 고친 내용은 다른 곳에 저장돼 있지 않습니다.`)) {
     $('example').value = '';
     return;
   }
@@ -361,7 +361,7 @@ $('example').onchange = async () => {
 };
 
 $('page').onclick = async () => {
-  try { await navigator.clipboard.writeText(sceneToPage(doc())); toast('Copied. It is a whole page that plays this scene: save it as an .html file, or take the parts you need.', 3600); } catch { toast('The browser would not let me copy. Download the scene instead.', 3200); }
+  try { await navigator.clipboard.writeText(sceneToPage(doc())); toast('복사했어요. 이 장면을 재생하는 한 페이지입니다. .html 파일로 저장하거나 필요한 부분만 가져가세요.', 3600); } catch { toast('브라우저가 복사를 막았어요. 대신 장면을 내려받으세요.', 3200); }
 };
 
 $('share').onclick = async () => {
@@ -369,9 +369,9 @@ $('share').onclick = async () => {
   const url = location.href;
   try {
     await navigator.clipboard.writeText(url);
-    toast(url.length > 8000 ? `Link copied (${(url.length / 1024).toFixed(0)} KB long: some chat apps cut links this size).` : 'Link copied. Whoever opens it gets this exact scene.', 3200);
+    toast(url.length > 8000 ? `링크를 복사했어요 (${(url.length / 1024).toFixed(0)}KB나 됩니다. 긴 링크를 자르는 채팅 앱도 있어요).` : '링크를 복사했어요. 여는 사람은 이 장면을 그대로 봅니다.', 3200);
   } catch {
-    toast('Copy the link from the address bar: it holds the whole scene.', 3200);
+    toast('주소창의 링크를 복사하세요. 장면 전체가 담겨 있습니다.', 3200);
   }
 };
 

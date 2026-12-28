@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Little Weather: forecasts you can almost touch</title>
-  <meta name="description" content="A calm weather app with a forecast drawn as a tiny clay world.">
+  <title>리틀 웨더: 손에 닿을 듯한 일기예보</title>
+  <meta name="description" content="내일의 하늘을 작은 점토 세계로 그려 주는 차분한 날씨 앱.">
   <!-- A landing page with a live clay scene as its hero. Serve the skill's assets folder over http and open
        /pages/landing/. Swap the scene for your own in the mountStage call at the bottom. -->
   <script type="importmap">
@@ -13,13 +13,14 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
     } }
   </script>
+  <link rel="stylesheet" href="../../draw/fonts/noto.css">
   <style>
     /* The page is dressed like the set: the same sky as the scene's backdrop, rounded type, and buttons and
        cards that look pressed out of clay (soft top light, a darker lip underneath). */
     :root {
       --sky: #9fd3ea; --sky-deep: #7cbcd8; --ink: #2f3a40; --ink-soft: #4f5d64;
       --cream: #fbf4e8; --red: #e5533d; --red-lip: #b83a28; --grass: #8cc66a; --grass-lip: #5f9a45;
-      --round: Archivo, system-ui, sans-serif;
+      --round: Archivo, 'Noto Sans KR', system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { background: var(--sky); }
@@ -68,31 +69,31 @@
 </head>
 <body>
   <header>
-    <a class="logo" href="#"><i aria-hidden="true"></i>Little Weather</a>
-    <nav><a href="#features">Features</a><a href="#">Pricing</a><a href="#">Download</a></nav>
+    <a class="logo" href="#"><i aria-hidden="true"></i>리틀 웨더</a>
+    <nav><a href="#features">기능</a><a href="#">요금</a><a href="#">내려받기</a></nav>
   </header>
 
   <main>
     <section class="hero">
       <div>
-        <h1>Forecasts you can almost touch.</h1>
-        <p>Little Weather turns tomorrow's sky into a tiny clay world, so you know at a glance whether to pack a brolly.</p>
-        <a class="btn primary" href="#">Get the app</a><a class="btn quiet" href="#features">See how it works</a>
+        <h1>손에 닿을 듯한 일기예보.</h1>
+        <p>리틀 웨더는 내일의 하늘을 작은 점토 세계로 만들어 줍니다. 우산을 챙길지 한눈에 알 수 있어요.</p>
+        <a class="btn primary" href="#">앱 받기</a><a class="btn quiet" href="#features">어떻게 동작하는지 보기</a>
       </div>
-      <div class="scene" role="img" aria-label="A clay hot-air balloon floating beside a little floating island with a cottage, a tree and flowers, clouds drifting by.">
+      <div class="scene" role="img" aria-label="작은 집과 나무, 꽃이 있는 떠 있는 섬 옆으로 점토 열기구가 떠 있고 구름이 흘러갑니다.">
         <canvas id="hero"></canvas>
-        <button class="toggle" id="toggle" type="button" aria-label="Pause the animation">❚❚</button>
+        <button class="toggle" id="toggle" type="button" aria-label="애니메이션 멈추기">❚❚</button>
       </div>
     </section>
 
     <section class="features" id="features">
-      <div class="card"><div class="blob" style="background:#ffd35c"></div><h3>One look, whole day</h3><p>Sun, cloud and rain arrive as little scenes you read in a second.</p></div>
-      <div class="card"><div class="blob" style="background:var(--sky-deep)"></div><h3>Gentle alerts</h3><p>A nudge an hour before the rain, never a siren for a drizzle.</p></div>
-      <div class="card"><div class="blob" style="background:var(--grass)"></div><h3>Made of clay, sort of</h3><p>Every sky is code, sculpted and lit in your browser.</p></div>
+      <div class="card"><div class="blob" style="background:#ffd35c"></div><h3>한눈에 하루 종일</h3><p>해와 구름과 비가 작은 장면으로 찾아와, 1초면 읽힙니다.</p></div>
+      <div class="card"><div class="blob" style="background:var(--sky-deep)"></div><h3>부드러운 알림</h3><p>비가 오기 한 시간 전에 살짝 알려 주고, 이슬비에 사이렌은 울리지 않습니다.</p></div>
+      <div class="card"><div class="blob" style="background:var(--grass)"></div><h3>점토로 만든, 거의</h3><p>모든 하늘은 코드입니다. 브라우저에서 빚고 조명을 넣습니다.</p></div>
     </section>
   </main>
 
-  <footer>Little Weather is a made-up app for this template. Swap in your own words.</footer>
+  <footer>리틀 웨더는 이 템플릿을 위한 가상의 앱입니다. 문구는 원하는 대로 바꾸세요.</footer>
 
   <script type="module">
     import { mountStage } from '../../stage/stage.js';
@@ -107,7 +108,7 @@
     const apply = () => {
       (wanted && seen) ? stage.play() : stage.pause();
       button.textContent = wanted ? '❚❚' : '▶';
-      button.setAttribute('aria-label', wanted ? 'Pause the animation' : 'Play the animation');
+      button.setAttribute('aria-label', wanted ? '애니메이션 멈추기' : '애니메이션 재생');
     };
     button.onclick = () => { wanted = !wanted; apply(); };
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; apply(); }).observe(canvas);

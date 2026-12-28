@@ -368,7 +368,7 @@ test('stickers: the page counts them in the order the kit has them, and the box 
 });
 
 test('every sticker goes on every sort of body, bends with it, and comes off again', () => {
-  const bodies = [[{ points: ring(0.6) }], [{ points: [[0, 0.1], [0, 1.2]] }], SKETCHES.find((s) => s.name === 'somebody').lines.map((l) => ({ points: place(l) }))];
+  const bodies = [[{ points: ring(0.6) }], [{ points: [[0, 0.1], [0, 1.2]] }], SKETCHES.find((s) => s.name === '누군가').lines.map((l) => ({ points: place(l) }))];
   for (const [n, body] of bodies.entries()) {
     const d = kit.doodle(body, { seed: 4 }), was = [d.height, d.width, d.eyes.length].join();
     for (const name of scene.STICKER_NAMES) { d.stick({ sticker: name, ...kit.fitting(d, name) }); if (n) assert.ok(d.undo()); }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>claymation: draw something and it comes alive in clay</title>
-  <meta name="description" content="Draw something and it comes alive in clay. A stop-motion clay kit for three.js that your coding agent already knows how to use. Free and open source.">
+  <title>claymation: 그린 것이 점토가 되어 살아납니다</title>
+  <meta name="description" content="무엇이든 그리면 점토가 되어 살아납니다. 코딩 에이전트가 이미 다룰 줄 아는 three.js용 스톱모션 클레이 킷. 무료 오픈소스.">
   <!-- The front page of the site. site/build.mjs puts it next to the skill's assets folder, so what gets drawn
        here runs the same files the skill ships (assets/scenes/doodle.js). -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 28C3 20 7 5 16 4s14 14 9 24q-9 3-18 0z' fill='%23d9472f'/><circle cx='12.500' cy='13' r='4' fill='%23fff'/><circle cx='20' cy='13' r='4' fill='%23fff'/><circle cx='12' cy='13.500' r='2' fill='%23211'/><circle cx='19.500' cy='13.500' r='2' fill='%23211'/></svg>">
@@ -30,101 +30,101 @@
 </head>
 <body>
 <main>
-  <section class="table" id="table" aria-label="Drawing paper">
-    <canvas id="set" aria-label="Drawing paper. Draw a closed shape and it becomes a clay creature. Without a pointer, use the button Draw one for me."></canvas>
+  <section class="table" id="table" aria-label="그림 종이">
+    <canvas id="set" aria-label="그림 종이. 닫힌 도형을 그리면 점토 생물이 됩니다. 포인터가 없으면 '하나 그려 주기' 버튼을 누르세요."></canvas>
     <svg class="sketch" id="sketch" viewBox="0 0 100 100" aria-hidden="true"><filter id="wax" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.6"/><feComposite in="SourceGraphic" operator="in"/></filter><path pathLength="1" d="M8 62C8.67 58.3 11.7 46.7 12 40C12.3 33.3 10.2 27.5 10 22C9.83 16.5 9.33 8.33 11 7C12.7 5.67 17.3 11.8 20 14C22.7 16.2 24.3 19 27 20C29.7 21 33.2 21.2 36 20C38.8 18.8 41.2 15.5 44 13C46.8 10.5 51.3 4.17 53 5C54.7 5.83 53.8 13.2 54 18C54.2 22.8 53.3 29.2 54 34C54.7 38.8 56 44.2 58 47C60 49.8 63.2 50.7 66 51C68.8 51.3 72.3 50.8 75 49C77.7 47.2 80.2 43.5 82 40C83.8 36.5 84.2 30 86 28C87.8 26 91.5 26.7 93 28C94.5 29.3 95.5 32 95 36C94.5 40 92.5 47.7 90 52C87.5 56.3 84.3 59.5 80 62C75.7 64.5 67 64 64 67C61 70 62.5 75.3 62 80C61.5 84.7 62.3 92.2 61 95C59.7 97.8 56.2 97 54 97C51.8 97 49 97.5 48 95C47 92.5 48.3 85.5 48 82C47.7 78.5 48 75.5 46 74C44 72.5 39 72.8 36 73C33 73.2 29.5 72.8 28 75C26.5 77.2 27.3 82.5 27 86C26.7 89.5 27.3 94.2 26 96C24.7 97.8 21.2 97.2 19 97C16.8 96.8 13.8 97.5 13 95C12.2 92.5 14.2 85.8 14 82C13.8 78.2 13 75 12 72C11 69 8.67 65.3 8 64"/></svg>
     <canvas id="ink" aria-hidden="true"></canvas>
     <header>
       <a class="home" href="./">claymation</a>
-      <button type="button" id="sound">Mute</button>
-      <a class="wide" href="showcase/">Films</a>
-      <a class="wide" href="playground/">Playground</a>
+      <button type="button" id="sound">소리 끄기</button>
+      <a class="wide" href="showcase/">필름</a>
+      <a class="wide" href="playground/">플레이그라운드</a>
       <a href="https://github.com/fournarin/claymation">GitHub</a>
     </header>
     <div class="say">
-      <h1>Draw something. It comes alive <br>in clay.</h1>
-      <p class="what" id="what">No video, no AI. Your browser sculpts it from code.</p>
+      <h1>무엇이든 그려 보세요. <br>점토가 되어 살아납니다.</h1>
+      <p class="what" id="what">영상도, AI도 없이. 브라우저가 코드로 직접 빚습니다.</p>
     </div>
     <script>
       // A link to a film: say so from the first moment, and leave our cat out of it.
       if (location.hash.split('.')[1]) {
         const SAY = {
-          th: ['มีคนปั้นสิ่งนี้ให้คุณ', 'รอสักครู่ กำลังจัดฉากดินปั้น'], es: ['Alguien hizo esto para ti.', 'Un momento, lo estamos montando en plastilina.'], fr: ['Quelqu’un a fait ceci pour vous.', 'Un instant, la pâte à modeler se met en place.'],
+          ko: ['누군가 당신을 위해 이걸 만들었어요.', '잠시만요. 점토로 장면을 차리고 있어요.'], th: ['มีคนปั้นสิ่งนี้ให้คุณ', 'รอสักครู่ กำลังจัดฉากดินปั้น'], es: ['Alguien hizo esto para ti.', 'Un momento, lo estamos montando en plastilina.'], fr: ['Quelqu’un a fait ceci pour vous.', 'Un instant, la pâte à modeler se met en place.'],
           de: ['Das hat jemand für dich gemacht.', 'Einen Moment, die Knete wird aufgebaut.'], pt: ['Alguém fez isto para você.', 'Um momento, a massinha está sendo montada.'], ja: ['あなたへの贈りものです。', '少しお待ちください。粘土で準備しています。'], zh: ['有人为你做了这个。', '请稍等，黏土正在布置中。'],
         };
-        const lang = navigator.language.slice(0, 2); window.gift = SAY[lang] ?? ['Somebody made this for you.', 'One moment. It is being set up in clay.'];
+        const lang = navigator.language.slice(0, 2); window.gift = SAY[lang] ?? SAY.ko;
         document.documentElement.classList.add('gift'); const [h, p] = [document.querySelector('.say h1'), document.querySelector('#what')]; [h.textContent, p.textContent] = window.gift; if (SAY[lang]) h.lang = p.lang = lang;
       }
     </script>
     <p class="hint" id="hint"></p>
-    <button type="button" class="boxer" id="box" aria-expanded="false" aria-controls="tray"><i aria-hidden="true"></i><span>Stickers</span></button>
-    <div class="tray" id="tray" role="group" aria-label="Clay stickers" hidden></div>
-    <div class="grip" id="grip" role="toolbar" aria-label="This sticker" hidden></div>
+    <button type="button" class="boxer" id="box" aria-expanded="false" aria-controls="tray"><i aria-hidden="true"></i><span>스티커</span></button>
+    <div class="tray" id="tray" role="group" aria-label="점토 스티커" hidden></div>
+    <div class="grip" id="grip" role="toolbar" aria-label="이 스티커" hidden></div>
     <div class="bench">
-      <div class="lumps" id="lumps" role="radiogroup" aria-label="Clay colour"></div>
+      <div class="lumps" id="lumps" role="radiogroup" aria-label="점토 색"></div>
       <div class="acts">
-        <button type="button" id="undo" disabled>Undo</button>
-        <button type="button" id="clear">Clear</button>
-        <button type="button" id="one">Draw one<span class="wide"> for me</span></button>
-        <button type="button" id="keep" disabled>Keep it</button>
+        <button type="button" id="undo" disabled>되돌리기</button>
+        <button type="button" id="clear">비우기</button>
+        <button type="button" id="one">하나<span class="wide"> 그려 주기</span></button>
+        <button type="button" id="keep" disabled>간직하기</button>
       </div>
     </div>
     <p class="sr" id="say" role="status"></p>
   </section>
 
-  <a class="under" href="#films"><span>Free and open source: clay films<span class="wide"> from your coding agent</span></span><span aria-hidden="true">↓</span></a>
+  <a class="under" href="#films"><span>무료 오픈소스: 코딩 에이전트가 만드는 점토 필름<span class="wide"></span></span><span aria-hidden="true">↓</span></a>
 
   <section id="films">
-    <h2>Your coding agent can make the whole film.</h2>
-    <p class="lead">Install claymation, describe a scene, and Claude Code, Codex or Cursor writes it in three.js and renders an MP4. Every shape is made in code, with no downloaded models and no video AI.</p>
+    <h2>코딩 에이전트가 필름 한 편을 통째로 만듭니다.</h2>
+    <p class="lead">claymation을 설치하고 장면을 말로 설명하면, Claude Code, Codex, Cursor가 three.js로 써서 MP4로 렌더합니다. 모든 형체는 코드로 만들어지고, 내려받은 모델도 영상 AI도 쓰지 않습니다.</p>
     <ul class="films">
-      <li><a href="showcase/balloon-festival/"><video src="showcase/media/balloons.mp4" poster="showcase/media/balloons.jpg" muted loop playsinline preload="none"></video><p>A hot air balloon festival over hills, wide 16:9 loop.<small>One sentence, 5 rounds by the agent, 11 minutes</small></p></a></li>
-      <li><a href="showcase/breakfast/"><video src="showcase/media/breakfast.mp4" poster="showcase/media/breakfast.jpg" muted loop playsinline preload="none"></video><p>A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.<small>Worked example, built up over many rounds</small></p></a></li>
-      <li><a href="showcase/lily-pond/"><video src="showcase/media/lily-pond.mp4" poster="showcase/media/lily-pond.jpg" muted loop playsinline preload="none"></video><p>A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.<small>Worked example</small></p></a></li>
-      <li><a href="showcase/hello/"><video src="showcase/media/clay-letters.mp4" poster="showcase/media/clay-letters.jpg" muted loop playsinline preload="none"></video><p>Rolled clay letters spelling HELLO hop one after another on a craft table.<small>Worked example</small></p></a></li>
-      <li><a href="games/pad-hop/"><video src="showcase/media/pad-hop.mp4" poster="showcase/media/pad-hop.jpg" muted loop playsinline preload="none"></video><p>A frog crosses an endless pond by hopping onto drifting lily pads.<small>A game you can play</small></p></a></li>
+      <li><a href="showcase/balloon-festival/"><video src="showcase/media/balloons.mp4" poster="showcase/media/balloons.jpg" muted loop playsinline preload="none"></video><p>언덕 위의 열기구 축제, 16:9 와이드 루프.<small>문장 하나, 에이전트 5라운드, 11분</small></p></a></li>
+      <li><a href="showcase/breakfast/"><video src="showcase/media/breakfast.mp4" poster="showcase/media/breakfast.jpg" muted loop playsinline preload="none"></video><p>나무 식탁 위의 점토 아침상: 토스트 위 달걀 프라이, 딸기, 김이 피어오르는 커피 한 잔, 잼과 데이지.<small>여러 라운드에 걸쳐 다듬은 예제</small></p></a></li>
+      <li><a href="showcase/lily-pond/"><video src="showcase/media/lily-pond.mp4" poster="showcase/media/lily-pond.jpg" muted loop playsinline preload="none"></video><p>작은 점토 연못에서 수련잎 사이를 폴짝폴짝 건너는 개구리, 스톱모션, 끊김 없는 루프.<small>예제</small></p></a></li>
+      <li><a href="showcase/hello/"><video src="showcase/media/clay-letters.mp4" poster="showcase/media/clay-letters.jpg" muted loop playsinline preload="none"></video><p>공작대 위에서 HELLO 글자를 만든 점토 알파벳이 차례로 폴짝거립니다.<small>예제</small></p></a></li>
+      <li><a href="games/pad-hop/"><video src="showcase/media/pad-hop.mp4" poster="showcase/media/pad-hop.jpg" muted loop playsinline preload="none"></video><p>개구리가 떠다니는 수련잎을 디디며 끝없는 연못을 건넙니다.<small>직접 해 볼 수 있는 게임</small></p></a></li>
     </ul>
   </section>
 
   <section class="start" id="install">
     <div>
-      <h2>Get the clay.</h2>
-      <p>One install, MIT licence, nothing to sign up for.</p>
+      <h2>점토 받기.</h2>
+      <p>설치 한 번, MIT 라이선스, 가입 없음.</p>
     </div>
     <div>
-      <h3>With a coding agent</h3>
-      <div class="cmd"><code id="cmd">npx skills add fournarin/claymation</code><button type="button" data-copy="#cmd">Copy</button></div>
-      <p>Works in Claude Code, Codex, Cursor and others. Then ask for something, such as “a clay cat asleep on a windowsill in the rain, as a loop”. You need Node 22.20 or newer, and ffmpeg for video. A scene takes an agent somewhere from 3 to 21 minutes.</p>
-      <h3>In your own code</h3>
-      <div class="cmd"><code id="npm">npm install claymation three@0.162.0</code><button type="button" data-copy="#npm">Copy</button></div>
-      <p>Plain ES modules for three.js. <a href="playground/">Edit a scene in the playground</a> first if you want to see how one is written.</p>
+      <h3>코딩 에이전트와 함께</h3>
+      <div class="cmd"><code id="cmd">npx skills add fournarin/claymation</code><button type="button" data-copy="#cmd">복사</button></div>
+      <p>Claude Code, Codex, Cursor 등에서 동작합니다. 그다음 원하는 것을 말하면 됩니다. 예를 들어 "비 오는 날 창턱에서 잠든 점토 고양이, 루프로". Node 22.20 이상이 필요하고, 영상은 ffmpeg가 필요합니다. 장면 하나에 에이전트가 3분에서 21분쯤 걸립니다.</p>
+      <h3>내 코드에서</h3>
+      <div class="cmd"><code id="npm">npm install claymation three@0.162.0</code><button type="button" data-copy="#npm">복사</button></div>
+      <p>three.js용 평범한 ES 모듈입니다. 장면이 어떻게 쓰이는지 먼저 보고 싶다면 <a href="playground/">플레이그라운드에서 장면을 고쳐 보세요</a>.</p>
     </div>
   </section>
 </main>
-<footer><a href="showcase/">Films and prompts</a><a href="playground/">Playground</a><a href="pages/landing/">A page with a clay hero</a><a href="https://github.com/fournarin/claymation/discussions/32">What people drew</a><a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">Help build it</a><a href="https://www.npmjs.com/package/claymation">npm</a><a href="https://github.com/fournarin/claymation">Source on GitHub</a></footer>
+<footer><a href="showcase/">필름과 프롬프트</a><a href="playground/">플레이그라운드</a><a href="pages/landing/">점토 히어로가 있는 페이지</a><a href="https://github.com/fournarin/claymation/discussions/32">사람들이 그린 것</a><a href="https://github.com/fournarin/claymation/labels/good%20first%20issue">함께 만들기</a><a href="https://www.npmjs.com/package/claymation">npm</a><a href="https://github.com/fournarin/claymation">GitHub 소스</a></footer>
 
 <dialog id="shelf" aria-labelledby="shelfName">
   <div class="card">
-    <button type="button" class="cross" id="cross" aria-label="Close">×</button>
+    <button type="button" class="cross" id="cross" aria-label="닫기">×</button>
     <div class="shot">
       <div class="frame"><div id="screen"></div>
-        <div class="making" id="making" hidden><span class="lumps3" aria-hidden="true"><i></i><i></i><i></i></span><p id="makingSay"></p><p class="count" id="makingCount" aria-hidden="true"></p><p class="slow" id="makingSlow"></p><button type="button" class="go" id="retry" hidden>Try again</button></div></div>
-      <fieldset class="places"><legend class="sr">Where they perform</legend>
-        <label><input type="radio" name="place" value="pond" checked><span>In a pond</span></label><label><input type="radio" name="place" value="hill"><span>On a hill</span></label><label><input type="radio" name="place" value="hello"><span>With words</span></label><label><input type="radio" name="place" value="paper"><span>On paper</span></label>
+        <div class="making" id="making" hidden><span class="lumps3" aria-hidden="true"><i></i><i></i><i></i></span><p id="makingSay"></p><p class="count" id="makingCount" aria-hidden="true"></p><p class="slow" id="makingSlow"></p><button type="button" class="go" id="retry" hidden>다시 해 보기</button></div></div>
+      <fieldset class="places"><legend class="sr">어디서 놀지</legend>
+        <label><input type="radio" name="place" value="pond" checked><span>연못에서</span></label><label><input type="radio" name="place" value="hill"><span>언덕에서</span></label><label><input type="radio" name="place" value="hello"><span>글자와 함께</span></label><label><input type="radio" name="place" value="paper"><span>종이 위에서</span></label>
       </fieldset>
-      <label id="spell" hidden><span>Your words</span><input id="word" value="HELLO" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><p id="lost" role="status"></p>
-      <button type="button" id="recast" hidden>Swap who is in front</button>
+      <label id="spell" hidden><span>넣을 글자</span><input id="word" value="HELLO" maxlength="40" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><p id="lost" role="status"></p>
+      <button type="button" id="recast" hidden>앞에 세울 주인공 바꾸기</button>
     </div>
     <div class="take">
-      <h2 id="shelfName" tabindex="-1">Your film is ready.</h2><p class="sr" id="filmState" role="status"></p>
-      <button type="button" class="go" id="saveFilm">Save the film</button>
-      <button type="button" id="savePicture">Save a picture</button>
-      <button type="button" id="copyLink">Copy the link</button>
-      <button type="button" id="showOthers">Show it to others</button>
+      <h2 id="shelfName" tabindex="-1">필름이 완성됐어요.</h2><p class="sr" id="filmState" role="status"></p>
+      <button type="button" class="go" id="saveFilm">필름 저장</button>
+      <button type="button" id="savePicture">그림 저장</button>
+      <button type="button" id="copyLink">링크 복사</button>
+      <button type="button" id="showOthers">다른 사람에게 보여주기</button>
       <p class="note" id="note" role="status"></p>
-      <details class="more"><summary>For developers</summary><p>Put it on a page of yours, or have your coding agent film it in any scene you describe.</p><button type="button" id="copyPage">Copy it for a web page</button><br><button type="button" id="copyCode">Copy it for my agent</button></details>
-      <p class="star">claymation is free and open source. <a href="https://github.com/fournarin/claymation">Star it on GitHub</a><br>Nothing you draw is uploaded.</p>
-      <button type="button" class="close" id="close">Back to the paper</button>
+      <details class="more"><summary>개발자용</summary><p>내 페이지에 넣거나, 코딩 에이전트에게 원하는 장면을 말해 필름으로 만들게 하세요.</p><button type="button" id="copyPage">웹 페이지용으로 복사</button><br><button type="button" id="copyCode">내 에이전트용으로 복사</button></details>
+      <p class="star">claymation은 무료 오픈소스입니다. <a href="https://github.com/fournarin/claymation">GitHub에서 별 주기</a><br>그린 것은 아무것도 업로드되지 않습니다.</p>
+      <button type="button" class="close" id="close">종이로 돌아가기</button>
     </div>
   </div>
 </dialog>
@@ -133,8 +133,8 @@
   // The words and links work without the clay. If it can't be drawn, say so instead of leaving dead buttons.
   function noClay(why) {
     if (!sessionStorage.getItem('again')) { sessionStorage.setItem('again', '1'); return location.reload(); }     // once by itself: most of the time that is all it takes
-    document.documentElement.classList.add('broken'); const p = document.querySelector('.say .what'), b = document.createElement('button'); p.textContent = why; b.textContent = 'Reload'; b.className = 'again'; b.onclick = () => location.reload(); p.append(' ', b); }
+    document.documentElement.classList.add('broken'); const p = document.querySelector('.say .what'), b = document.createElement('button'); p.textContent = why; b.textContent = '새로 고침'; b.className = 'again'; b.onclick = () => location.reload(); p.append(' ', b); }
 </script>
-<script type="module" src="draw/draw.js" onerror="noClay('Part of the page did not arrive.')"></script>
+<script type="module" src="draw/draw.js" onerror="noClay('페이지 일부를 불러오지 못했어요.')"></script>
 </body>
 </html>

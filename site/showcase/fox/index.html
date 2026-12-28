@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fox in autumn leaves, in clay: “A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</title>
-  <meta name="description" content="Made by a coding agent from this one sentence, using claymation, an open-source skill for stop-motion clay in three.js.">
-  <link rel="canonical" href="https://fournarin.github.io/claymation/showcase/fox/">
+  <title>가을 낙엽 속 여우 — 점토로: “A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</title>
+  <meta name="description" content="코딩 에이전트가 이 문장 하나로 만들었습니다. three.js 스톱모션 점토 오픈소스 스킬 claymation 사용.">
+  <link rel="canonical" href="https://sigco3111.github.io/claymation/showcase/fox/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Fox in autumn leaves, in clay: “A red fox curled up under a tree in autumn leaves, golden light, 4K still.”">
-  <meta property="og:description" content="Made by a coding agent from this one sentence, using claymation, an open-source skill for stop-motion clay in three.js.">
-  <meta property="og:url" content="https://fournarin.github.io/claymation/showcase/fox/">
-  <meta property="og:image" content="https://fournarin.github.io/claymation/showcase/media/fox.jpg">
+  <meta property="og:title" content="가을 낙엽 속 여우 — 점토로: “A red fox curled up under a tree in autumn leaves, golden light, 4K still.”">
+  <meta property="og:description" content="코딩 에이전트가 이 문장 하나로 만들었습니다. three.js 스톱모션 점토 오픈소스 스킬 claymation 사용.">
+  <meta property="og:url" content="https://sigco3111.github.io/claymation/showcase/fox/">
+  <meta property="og:image" content="https://sigco3111.github.io/claymation/showcase/media/fox.jpg">
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
+@import url(../../draw/fonts/noto.css);
 @font-face { font-family: Archivo; src: url(../../draw/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --paper: #f3e7d3; --edge: #e6d7be; --ink: #2b2422; --soft: #6d5f57; --side: 24px; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, 'Noto Sans KR', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a, button { color: inherit; font: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; } a { text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .bar { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; padding: 18px var(--side); font-weight: 700; }
@@ -35,35 +36,36 @@ h1 { font-size: clamp(56px, 9vw, 132px); padding: 40px 0 20px; } .part { font-si
 .media { display: block; background: var(--edge); border-radius: 6px; overflow: hidden; }
 .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card h2 { margin: 14px 0 0; font-size: 19px; font-weight: 700; line-height: 1.38; text-wrap: pretty; } .card h2 a { text-decoration: none; } .card h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+.says { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); } .how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; font-size: 15px; font-weight: 700; } .actions a, .actions button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: #2b242244; } .actions :hover { text-decoration-color: currentColor; }
-.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .media.tall { max-width: 440px; }
+.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .says { font-size: 18px; } .single .media.tall { max-width: 440px; }
 footer { margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--edge); color: var(--soft); max-width: none; }
 @media (max-width: 520px) { .bar { gap: 0 18px; } .bar .home { font-size: 23px; } }
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Site"><a class="home" href="../../">claymation</a><a href="../">Films</a><a href="../../playground/">Playground</a><a href="https://github.com/fournarin/claymation">GitHub</a></nav>
+<nav class="bar" aria-label="사이트"><a class="home" href="../../">claymation</a><a href="../">필름</a><a href="../../playground/">플레이그라운드</a><a href="https://github.com/sigco3111/claymation">GitHub</a></nav>
 <main class="single">
 
 
   <article class="card" id="fox" data-from="eval">
-    <a class="media still" href="../fox/" style="aspect-ratio: 16 / 9" aria-label="Fox in autumn leaves, its own page"><img src="../media/fox.jpg" alt="Fox in autumn leaves: a still made from the sentence below" loading="lazy"></a>
+    <a class="media still" href="../fox/" style="aspect-ratio: 16 / 9" aria-label="가을 낙엽 속 여우 자체 페이지"><img src="../media/fox.jpg" alt="가을 낙엽 속 여우: 아래 문장으로 만든 스틸 이미지" loading="lazy"></a>
     <div class="body">
-      <h2><a href="../fox/">“A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</a></h2>
-      <p class="how">A fresh agent got only this sentence and the skill. 6 rounds, 12 min.</p>
-      <p class="off">Not there yet: the leaves look like beans and the tree is only a trunk.</p>
+      <h2><a href="../fox/">가을 낙엽 속 여우</a></h2>
+      <p class="says">“A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</p>
+      <p class="how">새 에이전트가 이 문장과 스킬만 받고 만들었습니다. 6라운드, 12분.</p>
+      <p class="off">아직 아쉬운 점: 낙엽이 콩처럼 보이고 나무는 줄기뿐입니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A red fox curled up under a tree in autumn leaves, golden light, 4K still.">Copy the sentence</button>
-        <a href="../media/fox.jpg" download="claymation-fox.jpg">Download JPG</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/fox/fox-tree.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">How it was tested</a>
+        <button type="button" data-copy="A red fox curled up under a tree in autumn leaves, golden light, 4K still.">원문 문장 복사</button>
+        <a href="../media/fox.jpg" download="claymation-fox.jpg">JPG 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/fox/fox-tree.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
-  <p class="legend">Make your own with your coding agent:</p>
-  <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">Copy</button></div>
-  <footer>The clips and the code are MIT licensed, so you can post them anywhere. If you do, a link to <a href="https://github.com/fournarin/claymation">the repo</a> helps people find it.
-    Every shape is made in code, with no downloaded models and no video AI.</footer>
+  <p class="legend">코딩 에이전트로 직접 만들어 보세요:</p>
+  <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">복사</button></div>
+  <footer>클립과 코드는 MIT 라이선스라 어디에 올려도 됩니다. 올릴 때 <a href="https://github.com/sigco3111/claymation">저장소</a> 링크를 함께 두면 사람들이 찾기 쉽습니다.
+    모든 형체는 코드로 만들어지고, 내려받은 모델도 영상 AI도 쓰지 않습니다.</footer>
 </main>
 <script>
 const copy = async (text) => {
@@ -75,7 +77,7 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   if (!await copy(b.dataset.copy)) return;
   const was = b.dataset.label || (b.dataset.label = b.textContent);
-  b.textContent = b.dataset.done || 'Copied';
+  b.textContent = b.dataset.done || '복사됨';
   clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = was; }, 1600);
 });
 // Clips load and play only while on screen, and not at all for people who ask for less motion (they can tap to play).

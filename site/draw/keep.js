@@ -6,7 +6,7 @@ import { PLACES, SHAPE, posed, sceneOf } from './places.js';
 const $ = (s) => document.querySelector(s);
 const SETS = { pond: 'lily-pond', hill: 'balloon-hill', hello: 'clay-letters' };
 const THREAD = 'https://github.com/fournarin/claymation/discussions/32';      // where people post what they drew
-const SCENES = { pond: 'on a lily pad in the rain', hill: 'on a floating island with a cottage and a balloon', hello: 'on a craft table in front of big clay letters', paper: 'on a sheet of paper on a desk, next to the crayons' };
+const SCENES = { pond: '비 내리는 수련잎 위에', hill: '작은 집과 열기구가 있는 떠 있는 섬에', hello: '커다란 점토 글자 앞 공작대 위에', paper: '책상 위 종이 한 장, 크레용 옆에' };
 
 export function keep({ finish, recipe, encode, sceneCode, kit, given, still, focus, setOpen }) {
   const shelf = $('#shelf'), note = $('#note'), screen = $('#screen'), filmButton = $('#saveFilm'), pictureButton = $('#savePicture'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,35 +15,35 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   const sharable = (blob, file) => { const f = new File([blob], file, { type: blob.type }); return matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] }) ? f : null; };
   const handOver = async (blob, file) => {
     const f = sharable(blob, file);
-    if (f) { try { await navigator.share({ files: [f] }); return tr('sent', 'Sent.'); } catch (e) { if (e.name === 'AbortError') return 'Not sent. It is still here if you want it.'; } }
-    save(blob, file); return tr('saved', `Saved as ${file}.`);
+    if (f) { try { await navigator.share({ files: [f] }); return tr('sent', '보냈어요.'); } catch (e) { if (e.name === 'AbortError') return '보내지 않았어요. 원하면 여기 그대로 있어요.'; } }
+    save(blob, file); return tr('saved', `${file}(으)로 저장했어요.`);
   };
   const isGift = () => document.documentElement.classList.contains('gift'), tr = (key, english) => (isGift() && GIFT[navigator.language.slice(0, 2)]?.[key]) || english;
-  const say = (t, before, after) => { note.textContent = t; if (before && !isGift()) { const a = document.createElement('a'); a.href = THREAD; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'the drawings thread on GitHub'; note.append(before, a, after); } };
+  const say = (t, before, after) => { note.textContent = t; if (before && !isGift()) { const a = document.createElement('a'); a.href = THREAD; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'GitHub 그림 게시판'; note.append(before, a, after); } };
   const linkTo = () => `${location.href.split('#')[0]}#${encode([...who].reverse())}.${place}${place === 'hello' ? '.' + encodeURIComponent($('#word').value.trim()).replace(/\./g, '%2E') : ''}`;
-  const copy = async (text, done) => { try { await navigator.clipboard.writeText(text); return done; } catch { return `Could not copy. Here it is: ${text}`; } };
+  const copy = async (text, done) => { try { await navigator.clipboard.writeText(text); return done; } catch { return `복사하지 못했어요. 여기 있습니다: ${text}`; } };
   // A fault in the code is no message for the person who drew: most likely a file did not arrive.
-  const sorry = (e) => { if (!/^(Type|Syntax|Reference)Error$/.test(e.name)) return e.message; console.error(e); return tr('again', 'That did not work. Reload the page: your drawing will still be here.'); };
+  const sorry = (e) => { if (!/^(Type|Syntax|Reference)Error$/.test(e.name)) return e.message; console.error(e); return tr('again', '잘 되지 않았어요. 페이지를 새로 고치세요. 그림은 그대로 남아 있습니다.'); };
   const films = {};                                                         // the films shot of this drawing, by place
   let who = [], place = 'pond', asked = false, set = null, turn = 0, busy = false, lost = 0, building = false, pending = null, slow = 0;
   const word = () => {
-    const f = films[place], later = tr('later', 'Saves when it is ready');
-    filmButton.textContent = pending === 'film' ? later : f && sharable(f.blob, `x.${f.ext}`) ? tr('send', 'Send the film') : tr('film', 'Save the film');
-    pictureButton.textContent = pending === 'picture' ? later : tr('picture', 'Save a picture'); $('#copyLink').textContent = tr('link', 'Copy the link'); retry.textContent = tr('retry', 'Try again');
+    const f = films[place], later = tr('later', '준비되면 저장합니다');
+    filmButton.textContent = pending === 'film' ? later : f && sharable(f.blob, `x.${f.ext}`) ? tr('send', '필름 보내기') : tr('film', '필름 저장');
+    pictureButton.textContent = pending === 'picture' ? later : tr('picture', '그림 저장'); $('#copyLink').textContent = tr('link', '링크 복사'); retry.textContent = tr('retry', '다시 해 보기');
   };
 
   // While the set is made the card says what is happening, counts the pieces as they come and never says ready before it
   // is. The heading belongs to a gift when there is one.
   const tell = (t) => { if (filmState.textContent !== t) filmState.textContent = t; };
   function waiting(step) {
-    shelf.dataset.state = 'making'; shelf.dataset.step = step; making.hidden = false; retry.hidden = true; if (!isGift()) heading.textContent = tr('making', 'Making your film');
-    const words = step === 'clay' ? (isGift() ? window.gift[1] : tr('clay', 'Rolling the clay')) : tr('light', 'Lighting the set');
+    shelf.dataset.state = 'making'; shelf.dataset.step = step; making.hidden = false; retry.hidden = true; if (!isGift()) heading.textContent = tr('making', '필름 만드는 중');
+    const words = step === 'clay' ? (isGift() ? window.gift[1] : tr('clay', '점토를 빚는 중')) : tr('light', '조명을 켜는 중');
     makingSay.lang = isGift() ? document.querySelector('.say h1').lang : '';
     makingSay.textContent = words; tell(words); if (step === 'light') makingCount.textContent = '';
   }
-  const counted = (n) => { if (n > 1) makingCount.textContent = tr('pieces', '# pieces shaped').replace('#', n); };
-  function ready() { clearTimeout(slow); shelf.dataset.state = 'ready'; making.hidden = true; makingCount.textContent = makingSlow.textContent = ''; if (!isGift()) heading.textContent = READY; tell(tr('ready', 'Your film is ready.')); }
-  function failed(why) { clearTimeout(slow); shelf.dataset.state = 'failed'; making.hidden = false; retry.hidden = false; makingSay.textContent = why; makingCount.textContent = makingSlow.textContent = ''; if (!isGift()) heading.textContent = tr('failed', 'The film did not come out.'); tell(why); pending = null; word(); }
+  const counted = (n) => { if (n > 1) makingCount.textContent = tr('pieces', '#개를 빚었어요').replace('#', n); };
+  function ready() { clearTimeout(slow); shelf.dataset.state = 'ready'; making.hidden = true; makingCount.textContent = makingSlow.textContent = ''; if (!isGift()) heading.textContent = READY; tell(tr('ready', '필름이 완성됐어요.')); }
+  function failed(why) { clearTimeout(slow); shelf.dataset.state = 'failed'; making.hidden = false; retry.hidden = false; makingSay.textContent = why; makingCount.textContent = makingSlow.textContent = ''; if (!isGift()) heading.textContent = tr('failed', '필름이 나오지 않았어요.'); tell(why); pending = null; word(); }
   retry.onclick = () => build();
   const strike = () => { set?.done(); set = null; };
 
@@ -74,7 +74,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
 
   async function build() {
     const mine = ++turn; if (document.documentElement.classList.contains('gift')) screen.replaceChildren(); else if (!set) { const c = document.createElement('canvas'), from = still(), k = Math.min(from.width, from.height), [fx, fy] = focus?.() ?? [0.5, 1], at = (f, size) => Math.min(Math.max(f * size - k / 2, 0), size - k); c.width = c.height = 540; c.getContext('2d').drawImage(from, at(fx, from.width), at(fy, from.height), k, k, 0, 0, 540, 540); screen.replaceChildren(c); } strike(); busy = false; building = true; word(); say('');
-    waiting('clay'); clearTimeout(slow); slow = setTimeout(() => { if (mine === turn) makingSlow.textContent = tr('slow', 'Still going. On a phone this can take half a minute.'); }, 12000);
+    waiting('clay'); clearTimeout(slow); slow = setTimeout(() => { if (mine === turn) makingSlow.textContent = tr('slow', '아직 만드는 중이에요. 휴대폰에서는 30초쯤 걸릴 수 있어요.'); }, 12000);
     await new Promise((r) => setTimeout(r, 60));
     try {
       const job = jobOf(), pieces = ahead(job), key = JSON.stringify(job);
@@ -99,7 +99,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   const TWO = { ß: 'SS', '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...', '❤': '♥', '💖': '♥', '💕': '♥' };
   const words = () => {
     const all = [...new Intl.Segmenter().segment($('#word').value.replace(/\uFE0F/g, '').replace(/[ß’‘“”–—…❤💖💕]/gu, (c) => TWO[c]).toUpperCase().normalize('NFC'))].map((s) => s.segment), good = (c) => c === ' ' || kit.canSpell(c), lost = [...new Set(all.filter((c) => !good(c)))], text = all.filter(good).join('').replace(/ +/g, ' ').trim();
-    $('#lost').textContent = lost.length ? `There is no clay letter for ${lost.slice(0, 6).join(' ')} yet.${text ? '' : ' It says HELLO until then.'}` : ''; return text || 'HELLO';
+    $('#lost').textContent = lost.length ? `점토 글자에 ${lost.slice(0, 6).join(' ')}가 아직 없어요.${text ? '' : ' 그동안은 HELLO로 나옵니다.'}` : ''; return text || 'HELLO';
   };
   const fileName = () => `my-clay-${place === 'hello' ? words().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'words' : place}`;
   let typing = 0; $('#word').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { delete films.hello; build(); }, 700); };
@@ -119,7 +119,7 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
   if (given && Object.hasOwn(PLACES, given.place)) {
     asked = true; stand(given.place); if (given.words) $('#word').value = given.words.slice(0, 40);
     const [title, back] = [$('#shelfName'), $('#close')].map((el) => { const was = el.textContent; return (t) => { el.textContent = t ?? was; }; });
-    title(window.gift?.[0]); back(tr('back', 'Draw one back')); shelf.addEventListener('close', () => { title(); back(); document.documentElement.classList.remove('gift'); word(); }, { once: true }); show();
+    title(window.gift?.[0]); back(tr('back', '하나 그려서 답하기')); shelf.addEventListener('close', () => { title(); back(); document.documentElement.classList.remove('gift'); word(); }, { once: true }); show();
   }
   for (const r of document.querySelectorAll('[name=place]')) r.onchange = () => { place = r.value; asked = true; lead(); build(); };
   shelf.addEventListener('close', () => { turn++; clearTimeout(slow); pending = null; building = false; strike(); setOpen(false); if (!order || order.over) { worker?.terminate(); worker = null; } });
@@ -130,15 +130,15 @@ export function keep({ finish, recipe, encode, sceneCode, kit, given, still, foc
     if (later('film') || busy || !set) return; const mine = turn, ready = films[place]; busy = true; filmButton.setAttribute('aria-disabled', 'true');
     try {
       set.pause(); say('');
-      const f = films[place] ??= await set.film((p) => { if (mine !== turn) throw new Error('stopped'); filmButton.style.setProperty('--done', `${p * 100}%`); filmButton.textContent = `${tr('shooting', 'Shooting')} ${Math.round(p * 100)}%`; });
-      say(!ready && sharable(f.blob, `x.${f.ext}`) ? tr('tap', 'It is ready. One more tap sends it.') : await handOver(f.blob, `${fileName()}.${f.ext}`), ' People put theirs in ', '.');   // the share sheet needs a fresh tap
+      const f = films[place] ??= await set.film((p) => { if (mine !== turn) throw new Error('stopped'); filmButton.style.setProperty('--done', `${p * 100}%`); filmButton.textContent = `${tr('shooting', '촬영')} ${Math.round(p * 100)}%`; });
+      say(!ready && sharable(f.blob, `x.${f.ext}`) ? tr('tap', '준비됐어요. 한 번 더 누르면 보냅니다.') : await handOver(f.blob, `${fileName()}.${f.ext}`), ' 사람들은 자기 것을 ', '에 올려요.');   // the share sheet needs a fresh tap
     } catch (e) { if (mine === turn) say(sorry(e)); } finally { filmButton.style.setProperty('--done', '0%'); filmButton.removeAttribute('aria-disabled'); if (mine === turn) { busy = false; word(); if (!calm.matches) set?.play(); } }
   };
   pictureButton.onclick = async () => { if (later('picture') || busy || !set) return; set.pause(); try { say(await handOver(await set.picture(), `${fileName()}.png`)); } catch (e) { say(e.message); } if (!calm.matches) set?.play(); };
-  $('#copyLink').onclick = async () => say(await copy(linkTo(), tr('copied', 'Copied. Whoever opens it sees this film.')));
+  $('#copyLink').onclick = async () => say(await copy(linkTo(), tr('copied', '복사했어요. 이 링크를 여는 사람은 이 필름을 봅니다.')));
   // The link is long, so it is copied the way a comment there shows it: a few words to press. Going there is a press of its own.
-  $('#showOthers').onclick = async () => say(await copy(`[Open my drawing](${linkTo().replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))})`, 'Link copied.'), ' Paste it in ', ', with a saved picture if you like.');
-  $('#copyPage').onclick = async () => { const p = posed(who, kit); say(await copy(place === 'paper' ? pageCode(p.who, null, `, tall: ${p.tall.toFixed(2)}, middle: ${p.middle.toFixed(2)}`) : pageCode(who, SETS[place], place === 'hello' ? `, say: ${JSON.stringify(words())}` : ''), 'Copied. It is a whole page: save it as an .html file, or take the parts you need.')); };
-  $('#copyCode').onclick = async () => say(await copy(`Use the claymation skill (npx skills add fournarin/claymation) to put this creature ${SCENES[place]}, as a 6 second loop.\n\nI drew it. Save it as creature.js; perform() in the skill's scenes/doodle.js builds it.\n\n\`\`\`js\n${sceneCode(who)}\`\`\`\n`, 'Copied. Paste it to your agent and change the scene to anything you like.'));
+  $('#showOthers').onclick = async () => say(await copy(`[내 그림 열기](${linkTo().replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))})`, '링크를 복사했어요.'), ' 여기에 붙여 넣으세요: ', ' 원하면 저장한 그림과 함께.');
+  $('#copyPage').onclick = async () => { const p = posed(who, kit); say(await copy(place === 'paper' ? pageCode(p.who, null, `, tall: ${p.tall.toFixed(2)}, middle: ${p.middle.toFixed(2)}`) : pageCode(who, SETS[place], place === 'hello' ? `, say: ${JSON.stringify(words())}` : ''), '복사했어요. 통째로 한 페이지입니다. .html 파일로 저장하거나 필요한 부분만 가져가세요.')); };
+  $('#copyCode').onclick = async () => say(await copy(`claymation 스킬(npx skills add fournarin/claymation)로 이 생물을 ${SCENES[place]} 6초 루프로 만들어 줘.\n\n내가 직접 그린 거야. creature.js로 저장해 줘. 스킬의 scenes/doodle.js에 있는 perform()이 이 코드로 만듭니다.\n\n\`\`\`js\n${sceneCode(who)}\`\`\`\n`, '복사했어요. 에이전트에게 붙여 넣고 장면은 원하는 대로 바꾸세요.'));
   return { drawnOn };
 }

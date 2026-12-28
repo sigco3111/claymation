@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>claymation films: clay clips and the sentence behind each</title>
-  <meta name="description" content="Stop-motion clay clips made by coding agents in three.js, each with the exact sentence it came from and an MP4 to download.">
-  <link rel="canonical" href="https://fournarin.github.io/claymation/showcase/">
+  <title>claymation 필름: 점토 클립과 그 뒤에 있던 문장</title>
+  <meta name="description" content="코딩 에이전트가 three.js로 만든 스톱모션 점토 클립. 하나하나에 원문 문장과 내려받을 MP4가 함께 있습니다.">
+  <link rel="canonical" href="https://sigco3111.github.io/claymation/showcase/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="claymation films: clay clips and the sentence behind each">
-  <meta property="og:description" content="Stop-motion clay clips made by coding agents in three.js, each with the exact sentence it came from and an MP4 to download.">
-  <meta property="og:url" content="https://fournarin.github.io/claymation/showcase/">
-  <meta property="og:image" content="https://fournarin.github.io/claymation/gallery/social-preview.jpg">
+  <meta property="og:title" content="claymation 필름: 점토 클립과 그 뒤에 있던 문장">
+  <meta property="og:description" content="코딩 에이전트가 three.js로 만든 스톱모션 점토 클립. 하나하나에 원문 문장과 내려받을 MP4가 함께 있습니다.">
+  <meta property="og:url" content="https://sigco3111.github.io/claymation/showcase/">
+  <meta property="og:image" content="https://sigco3111.github.io/claymation/gallery/social-preview.jpg">
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
+@import url(../draw/fonts/noto.css);
 @font-face { font-family: Archivo; src: url(../draw/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --paper: #f3e7d3; --edge: #e6d7be; --ink: #2b2422; --soft: #6d5f57; --side: 24px; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, 'Noto Sans KR', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a, button { color: inherit; font: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; } a { text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .bar { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; padding: 18px var(--side); font-weight: 700; }
@@ -35,201 +36,214 @@ h1 { font-size: clamp(56px, 9vw, 132px); padding: 40px 0 20px; } .part { font-si
 .media { display: block; background: var(--edge); border-radius: 6px; overflow: hidden; }
 .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card h2 { margin: 14px 0 0; font-size: 19px; font-weight: 700; line-height: 1.38; text-wrap: pretty; } .card h2 a { text-decoration: none; } .card h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+.says { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); } .how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; font-size: 15px; font-weight: 700; } .actions a, .actions button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: #2b242244; } .actions :hover { text-decoration-color: currentColor; }
-.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .media.tall { max-width: 440px; }
+.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .says { font-size: 18px; } .single .media.tall { max-width: 440px; }
 footer { margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--edge); color: var(--soft); max-width: none; }
 @media (max-width: 520px) { .bar { gap: 0 18px; } .bar .home { font-size: 23px; } }
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Site"><a class="home" href="../">claymation</a><a href="./" aria-current="page">Films</a><a href="../playground/">Playground</a><a href="https://github.com/fournarin/claymation">GitHub</a></nav>
+<nav class="bar" aria-label="사이트"><a class="home" href="../">claymation</a><a href="./" aria-current="page">필름</a><a href="../playground/">플레이그라운드</a><a href="https://github.com/sigco3111/claymation">GitHub</a></nav>
 <main>
 
   <header>
-    <h1>Films</h1>
-    <p class="lead">Seven made from one sentence, flaws listed. Six we polished by hand, labelled. Copy a sentence and try it in your own agent.</p>
-    <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">Copy</button></div>
+    <h1>필름</h1>
+    <p class="lead">7편은 문장 하나에서 나왔고, 아쉬운 점도 그대로 적었습니다. 6편은 손으로 다듬었고 그렇게 표시했습니다. 문장을 복사해 자기 에이전트에서 해 보세요.</p>
+    <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">복사</button></div>
   </header>
-  <h2 class="part">From one sentence</h2>
-  <p class="legend">A coding agent made each of these from the sentence alone, following the skill. They are kept as they came out.</p>
+  <h2 class="part">문장 하나에서</h2>
+  <p class="legend">코딩 에이전트가 스킬을 따라 이 문장만으로 하나씩 만들었습니다. 나온 그대로 두었습니다.</p>
   <div class="grid">
   <article class="card" id="balloon-festival" data-from="eval">
-    <a class="media" href="balloon-festival/" style="aspect-ratio: 16 / 9" aria-label="Balloon festival, its own page"><video muted loop playsinline preload="none" poster="media/balloons.jpg" data-src="media/balloons.mp4" aria-label="Balloon festival, a looping clip"></video></a>
+    <a class="media" href="balloon-festival/" style="aspect-ratio: 16 / 9" aria-label="열기구 축제 자체 페이지"><video muted loop playsinline preload="none" poster="media/balloons.jpg" data-src="media/balloons.mp4" aria-label="열기구 축제 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="balloon-festival/">“A hot air balloon festival over hills, wide 16:9 loop.”</a></h2>
-      <p class="how">A fresh agent got only this sentence and the skill. 5 rounds, 11 min.</p>
-      <p class="off">Not there yet: the motion is a calm bob, and the middle hills are one flat band of green.</p>
+      <h2><a href="balloon-festival/">열기구 축제</a></h2>
+      <p class="says">“A hot air balloon festival over hills, wide 16:9 loop.”</p>
+      <p class="how">새 에이전트가 이 문장과 스킬만 받고 만들었습니다. 5라운드, 11분.</p>
+      <p class="off">아직 아쉬운 점: 움직임이 잔잔한 흔들림뿐이고, 가운데 언덕이 초록 한 줄로 평평합니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A hot air balloon festival over hills, wide 16:9 loop.">Copy the sentence</button>
-        <a href="media/balloons.mp4" download="claymation-balloon-festival.mp4">Download MP4</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/balloons/balloons.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">How it was tested</a>
+        <button type="button" data-copy="A hot air balloon festival over hills, wide 16:9 loop.">원문 문장 복사</button>
+        <a href="media/balloons.mp4" download="claymation-balloon-festival.mp4">MP4 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/balloons/balloons.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="lighthouse" data-from="eval">
-    <a class="media" href="lighthouse/" style="aspect-ratio: 9 / 16" aria-label="Lighthouse at night, its own page"><video muted loop playsinline preload="none" poster="media/lighthouse.jpg" data-src="media/lighthouse.mp4" aria-label="Lighthouse at night, a looping clip"></video></a>
+    <a class="media" href="lighthouse/" style="aspect-ratio: 9 / 16" aria-label="밤의 등대 자체 페이지"><video muted loop playsinline preload="none" poster="media/lighthouse.jpg" data-src="media/lighthouse.mp4" aria-label="밤의 등대 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="lighthouse/">“A lighthouse on a rock with waves rolling in, at night, 9:16 reel.”</a></h2>
-      <p class="how">A fresh agent got only this sentence and the skill. 6 rounds, 19 min.</p>
-      <p class="off">Not there yet: the spray looks like round balls and the rock is plain.</p>
+      <h2><a href="lighthouse/">밤의 등대</a></h2>
+      <p class="says">“A lighthouse on a rock with waves rolling in, at night, 9:16 reel.”</p>
+      <p class="how">새 에이전트가 이 문장과 스킬만 받고 만들었습니다. 6라운드, 19분.</p>
+      <p class="off">아직 아쉬운 점: 물보라가 동그란 공처럼 보이고 바위가 밋밋합니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A lighthouse on a rock with waves rolling in, at night, 9:16 reel.">Copy the sentence</button>
-        <a href="media/lighthouse.mp4" download="claymation-lighthouse.mp4">Download MP4</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/lighthouse/lighthouse.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">How it was tested</a>
+        <button type="button" data-copy="A lighthouse on a rock with waves rolling in, at night, 9:16 reel.">원문 문장 복사</button>
+        <a href="media/lighthouse.mp4" download="claymation-lighthouse.mp4">MP4 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/lighthouse/lighthouse.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="snail-turtle-race" data-from="eval">
-    <a class="media" href="snail-turtle-race/" style="aspect-ratio: 16 / 9" aria-label="Snail vs turtle, its own page"><video muted loop playsinline preload="none" poster="media/race.jpg" data-src="media/race.mp4" aria-label="Snail vs turtle, a looping clip"></video></a>
+    <a class="media" href="snail-turtle-race/" style="aspect-ratio: 16 / 9" aria-label="달팽이와 거북이 자체 페이지"><video muted loop playsinline preload="none" poster="media/race.jpg" data-src="media/race.mp4" aria-label="달팽이와 거북이 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="snail-turtle-race/">“A snail racing a turtle across a garden path, 5 second loop.”</a></h2>
-      <p class="how">A fresh agent got only this sentence and the skill. 6 rounds, 21 min.</p>
-      <p class="off">Not there yet: the dust puffs look like floating pebbles and the path is empty.</p>
+      <h2><a href="snail-turtle-race/">달팽이와 거북이</a></h2>
+      <p class="says">“A snail racing a turtle across a garden path, 5 second loop.”</p>
+      <p class="how">새 에이전트가 이 문장과 스킬만 받고 만들었습니다. 6라운드, 21분.</p>
+      <p class="off">아직 아쉬운 점: 먼지가 떠다니는 조약돌처럼 보이고 길이 텅 비어 있습니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A snail racing a turtle across a garden path, 5 second loop.">Copy the sentence</button>
-        <a href="media/race.mp4" download="claymation-snail-turtle-race.mp4">Download MP4</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/race/race.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">How it was tested</a>
+        <button type="button" data-copy="A snail racing a turtle across a garden path, 5 second loop.">원문 문장 복사</button>
+        <a href="media/race.mp4" download="claymation-snail-turtle-race.mp4">MP4 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/race/race.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="robot" data-from="eval">
-    <a class="media" href="robot/" style="aspect-ratio: 1 / 1" aria-label="Robot and plant, its own page"><video muted loop playsinline preload="none" poster="media/robot.jpg" data-src="media/robot.mp4" aria-label="Robot and plant, a looping clip"></video></a>
+    <a class="media" href="robot/" style="aspect-ratio: 1 / 1" aria-label="로봇과 화분 자체 페이지"><video muted loop playsinline preload="none" poster="media/robot.jpg" data-src="media/robot.mp4" aria-label="로봇과 화분 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="robot/">“A tiny robot watering a potted plant on a desk, 4 second loop, square.”</a></h2>
-      <p class="how">Made from scratch from this sentence by following the skill. 4 rounds, 3 min.</p>
-      <p class="off">Not there yet: the water is a string of beads more than a stream.</p>
+      <h2><a href="robot/">로봇과 화분</a></h2>
+      <p class="says">“A tiny robot watering a potted plant on a desk, 4 second loop, square.”</p>
+      <p class="how">이 문장만으로 스킬을 따라 처음부터 만들었습니다. 4라운드, 3분.</p>
+      <p class="off">아직 아쉬운 점: 물줄기가 흐름이라기보다 구슬을 꿴 것 같습니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A tiny robot watering a potted plant on a desk, 4 second loop, square.">Copy the sentence</button>
-        <a href="media/robot.mp4" download="claymation-robot.mp4">Download MP4 (640 px)</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/scenes/robot-plant.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">How it was tested</a>
+        <button type="button" data-copy="A tiny robot watering a potted plant on a desk, 4 second loop, square.">원문 문장 복사</button>
+        <a href="media/robot.mp4" download="claymation-robot.mp4">MP4 내려받기 (640 px)</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/scenes/robot-plant.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="ramen" data-from="eval">
-    <a class="media" href="ramen/" style="aspect-ratio: 16 / 9" aria-label="Ramen, its own page"><video muted loop playsinline preload="none" poster="media/ramen.jpg" data-src="media/ramen.mp4" aria-label="Ramen, a looping clip"></video></a>
+    <a class="media" href="ramen/" style="aspect-ratio: 16 / 9" aria-label="라멘 자체 페이지"><video muted loop playsinline preload="none" poster="media/ramen.jpg" data-src="media/ramen.mp4" aria-label="라멘 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="ramen/">“A bowl of ramen with steam, chopsticks lifting noodles, 3 second loop.”</a></h2>
-      <p class="how">Made from scratch from this sentence by following the skill. 3 rounds, 4 min.</p>
-      <p class="off">Not there yet: the chopsticks float with no hand.</p>
+      <h2><a href="ramen/">라멘</a></h2>
+      <p class="says">“A bowl of ramen with steam, chopsticks lifting noodles, 3 second loop.”</p>
+      <p class="how">이 문장만으로 스킬을 따라 처음부터 만들었습니다. 3라운드, 4분.</p>
+      <p class="off">아직 아쉬운 점: 젓가락이 손 없이 떠 있습니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A bowl of ramen with steam, chopsticks lifting noodles, 3 second loop.">Copy the sentence</button>
-        <a href="media/ramen.mp4" download="claymation-ramen.mp4">Download MP4 (640 px)</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/scenes/ramen.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">How it was tested</a>
+        <button type="button" data-copy="A bowl of ramen with steam, chopsticks lifting noodles, 3 second loop.">원문 문장 복사</button>
+        <a href="media/ramen.mp4" download="claymation-ramen.mp4">MP4 내려받기 (640 px)</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/scenes/ramen.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="fox" data-from="eval">
-    <a class="media still" href="fox/" style="aspect-ratio: 16 / 9" aria-label="Fox in autumn leaves, its own page"><img src="media/fox.jpg" alt="Fox in autumn leaves: a still made from the sentence below" loading="lazy"></a>
+    <a class="media still" href="fox/" style="aspect-ratio: 16 / 9" aria-label="가을 낙엽 속 여우 자체 페이지"><img src="media/fox.jpg" alt="가을 낙엽 속 여우: 아래 문장으로 만든 스틸 이미지" loading="lazy"></a>
     <div class="body">
-      <h2><a href="fox/">“A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</a></h2>
-      <p class="how">A fresh agent got only this sentence and the skill. 6 rounds, 12 min.</p>
-      <p class="off">Not there yet: the leaves look like beans and the tree is only a trunk.</p>
+      <h2><a href="fox/">가을 낙엽 속 여우</a></h2>
+      <p class="says">“A red fox curled up under a tree in autumn leaves, golden light, 4K still.”</p>
+      <p class="how">새 에이전트가 이 문장과 스킬만 받고 만들었습니다. 6라운드, 12분.</p>
+      <p class="off">아직 아쉬운 점: 낙엽이 콩처럼 보이고 나무는 줄기뿐입니다.</p>
       <div class="actions">
-        <button type="button" data-copy="A red fox curled up under a tree in autumn leaves, golden light, 4K still.">Copy the sentence</button>
-        <a href="media/fox.jpg" download="claymation-fox.jpg">Download JPG</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/fox/fox-tree.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/round2/blind/README.md">How it was tested</a>
+        <button type="button" data-copy="A red fox curled up under a tree in autumn leaves, golden light, 4K still.">원문 문장 복사</button>
+        <a href="media/fox.jpg" download="claymation-fox.jpg">JPG 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/fox/fox-tree.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/round2/blind/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   <article class="card" id="birthday-cake" data-from="eval">
-    <a class="media still" href="birthday-cake/" style="aspect-ratio: 16 / 9" aria-label="Birthday cake, its own page"><img src="media/birthday-cake.jpg" alt="Birthday cake: a still made from the sentence below" loading="lazy"></a>
+    <a class="media still" href="birthday-cake/" style="aspect-ratio: 16 / 9" aria-label="생일 케이크 자체 페이지"><img src="media/birthday-cake.jpg" alt="생일 케이크: 아래 문장으로 만든 스틸 이미지" loading="lazy"></a>
     <div class="body">
-      <h2><a href="birthday-cake/">“A birthday cake with candles flickering, still, studio light.”</a></h2>
-      <p class="how">Made from scratch from this sentence by following the skill. 5 rounds, 3 min.</p>
+      <h2><a href="birthday-cake/">생일 케이크</a></h2>
+      <p class="says">“A birthday cake with candles flickering, still, studio light.”</p>
+      <p class="how">이 문장만으로 스킬을 따라 처음부터 만들었습니다. 5라운드, 3분.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A birthday cake with candles flickering, still, studio light.">Copy the sentence</button>
-        <a href="media/birthday-cake.jpg" download="claymation-birthday-cake.jpg">Download JPG</a>
-        <a href="https://github.com/fournarin/claymation/blob/main/evals/scenes/birthday-cake.js">The code</a><a href="https://github.com/fournarin/claymation/blob/main/evals/README.md">How it was tested</a>
+        <button type="button" data-copy="A birthday cake with candles flickering, still, studio light.">원문 문장 복사</button>
+        <a href="media/birthday-cake.jpg" download="claymation-birthday-cake.jpg">JPG 내려받기</a>
+        <a href="https://github.com/sigco3111/claymation/blob/main/evals/scenes/birthday-cake.js">코드</a><a href="https://github.com/sigco3111/claymation/blob/main/evals/README.md">테스트 방법</a>
       </div>
     </div>
   </article>
   </div>
-  <h2 class="part">Polished by hand</h2>
-  <p class="legend">These come with the skill and were worked on over many rounds. A fresh run of the same sentence will look different.</p>
+  <h2 class="part">손으로 다듬은 작품</h2>
+  <p class="legend">스킬에 함께 들어 있는 작품이고 여러 라운드에 걸쳐 다듬었습니다. 같은 문장으로 새로 만들면 결과는 달라집니다.</p>
   <div class="grid">
   <article class="card" id="pad-hop" data-from="example">
-    <a class="media" href="pad-hop/" style="aspect-ratio: 16 / 9" aria-label="Pad Hop, its own page"><video muted loop playsinline preload="none" poster="media/pad-hop.jpg" data-src="media/pad-hop.mp4" aria-label="Pad Hop, a looping clip"></video></a>
+    <a class="media" href="pad-hop/" style="aspect-ratio: 16 / 9" aria-label="패드 홉 자체 페이지"><video muted loop playsinline preload="none" poster="media/pad-hop.jpg" data-src="media/pad-hop.mp4" aria-label="패드 홉 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="pad-hop/">“A frog crosses an endless pond by hopping onto drifting lily pads.”</a></h2>
-      <p class="how">A playable game: arrow keys or tap to hop. The clip is its autopilot. It ships with the skill and was worked on over many rounds.</p>
+      <h2><a href="pad-hop/">패드 홉</a></h2>
+      <p class="says">“A frog crosses an endless pond by hopping onto drifting lily pads.”</p>
+      <p class="how">직접 해 볼 수 있는 게임입니다. 방향키나 탭으로 폴짝 뛰어요. 클립은 자동 조종 화면이고, 스킬에 함께 들어 있으며 여러 라운드에 걸쳐 다듬었습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A frog crosses an endless pond by hopping onto drifting lily pads.">Copy the sentence</button>
-        <a href="media/pad-hop.mp4" download="claymation-pad-hop.mp4">Download MP4</a>
-        <a href="../games/pad-hop/">Play it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/games/pad-hop/scene.js">The code</a>
+        <button type="button" data-copy="A frog crosses an endless pond by hopping onto drifting lily pads.">원문 문장 복사</button>
+        <a href="media/pad-hop.mp4" download="claymation-pad-hop.mp4">MP4 내려받기</a>
+        <a href="../games/pad-hop/">해 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/games/pad-hop/scene.js">코드</a>
       </div>
     </div>
   </article>
   <article class="card" id="lily-pond" data-from="example">
-    <a class="media" href="lily-pond/" style="aspect-ratio: 16 / 9" aria-label="Lily pond, its own page"><video muted loop playsinline preload="none" poster="media/lily-pond.jpg" data-src="media/lily-pond.mp4" aria-label="Lily pond, a looping clip"></video></a>
+    <a class="media" href="lily-pond/" style="aspect-ratio: 16 / 9" aria-label="수련 연못 자체 페이지"><video muted loop playsinline preload="none" poster="media/lily-pond.jpg" data-src="media/lily-pond.mp4" aria-label="수련 연못 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="lily-pond/">“A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.”</a></h2>
-      <p class="how">Polished by hand over many rounds. It comes with the skill.</p>
+      <h2><a href="lily-pond/">수련 연못</a></h2>
+      <p class="says">“A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.”</p>
+      <p class="how">여러 라운드에 걸쳐 손으로 다듬었습니다. 스킬에 함께 들어 있습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.">Copy the sentence</button>
-        <a href="media/lily-pond.mp4" download="claymation-lily-pond.mp4">Download MP4</a>
-        <a href="../stage/?scene=../scenes/lily-pond.js&amp;poster=../showcase/media/lily-pond.jpg">Open it live</a><a href="../playground/#example=lily-pond">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/lily-pond.js">The code</a>
+        <button type="button" data-copy="A frog hopping between lily pads on a little clay pond, stop-motion, seamless loop.">원문 문장 복사</button>
+        <a href="media/lily-pond.mp4" download="claymation-lily-pond.mp4">MP4 내려받기</a>
+        <a href="../stage/?scene=../scenes/lily-pond.js&amp;poster=../showcase/media/lily-pond.jpg">라이브로 열기</a><a href="../playground/#example=lily-pond">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/lily-pond.js">코드</a>
       </div>
     </div>
   </article>
   <article class="card" id="breakfast" data-from="example">
-    <a class="media" href="breakfast/" style="aspect-ratio: 16 / 9" aria-label="Breakfast, its own page"><video muted loop playsinline preload="none" poster="media/breakfast.jpg" data-src="media/breakfast.mp4" aria-label="Breakfast, a looping clip"></video></a>
+    <a class="media" href="breakfast/" style="aspect-ratio: 16 / 9" aria-label="아침상 자체 페이지"><video muted loop playsinline preload="none" poster="media/breakfast.jpg" data-src="media/breakfast.mp4" aria-label="아침상 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="breakfast/">“A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.”</a></h2>
-      <p class="how">Polished by hand over many rounds. It comes with the skill.</p>
+      <h2><a href="breakfast/">아침상</a></h2>
+      <p class="says">“A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.”</p>
+      <p class="how">여러 라운드에 걸쳐 손으로 다듬었습니다. 스킬에 함께 들어 있습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.">Copy the sentence</button>
-        <a href="media/breakfast.mp4" download="claymation-breakfast.mp4">Download MP4</a>
-        <a href="../stage/?scene=../scenes/breakfast.js&amp;poster=../showcase/media/breakfast.jpg">Open it live</a><a href="../playground/#example=breakfast">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/breakfast.js">The code</a>
+        <button type="button" data-copy="A clay breakfast on a wooden table: fried egg on toast, strawberries, a mug of coffee with steam, jam and daisies.">원문 문장 복사</button>
+        <a href="media/breakfast.mp4" download="claymation-breakfast.mp4">MP4 내려받기</a>
+        <a href="../stage/?scene=../scenes/breakfast.js&amp;poster=../showcase/media/breakfast.jpg">라이브로 열기</a><a href="../playground/#example=breakfast">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/breakfast.js">코드</a>
       </div>
     </div>
   </article>
   <article class="card" id="balloon-island" data-from="example">
-    <a class="media" href="balloon-island/" style="aspect-ratio: 16 / 9" aria-label="Balloon island, its own page"><video muted loop playsinline preload="none" poster="media/balloon-hill.jpg" data-src="media/balloon-hill.mp4" aria-label="Balloon island, a looping clip"></video></a>
+    <a class="media" href="balloon-island/" style="aspect-ratio: 16 / 9" aria-label="열기구 섬 자체 페이지"><video muted loop playsinline preload="none" poster="media/balloon-hill.jpg" data-src="media/balloon-hill.mp4" aria-label="열기구 섬 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="balloon-island/">“A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops.”</a></h2>
-      <p class="how">Polished by hand over many rounds. It comes with the skill.</p>
+      <h2><a href="balloon-island/">열기구 섬</a></h2>
+      <p class="says">“A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops.”</p>
+      <p class="how">여러 라운드에 걸쳐 손으로 다듬었습니다. 스킬에 함께 들어 있습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops.">Copy the sentence</button>
-        <a href="media/balloon-hill.mp4" download="claymation-balloon-island.mp4">Download MP4</a>
-        <a href="../stage/?scene=../scenes/balloon-hill.js&amp;poster=../showcase/media/balloon-hill.jpg">Open it live</a><a href="../playground/#example=balloon-hill">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/balloon-hill.js">The code</a>
+        <button type="button" data-copy="A hot-air balloon bobbing beside a little floating clay island with a cottage and a tree, birds and clouds drifting by. Loops.">원문 문장 복사</button>
+        <a href="media/balloon-hill.mp4" download="claymation-balloon-island.mp4">MP4 내려받기</a>
+        <a href="../stage/?scene=../scenes/balloon-hill.js&amp;poster=../showcase/media/balloon-hill.jpg">라이브로 열기</a><a href="../playground/#example=balloon-hill">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/balloon-hill.js">코드</a>
       </div>
     </div>
   </article>
   <article class="card" id="snail-log" data-from="example">
-    <a class="media" href="snail-log/" style="aspect-ratio: 9 / 16" aria-label="Snail on a log, its own page"><video muted loop playsinline preload="none" poster="media/snail-log.jpg" data-src="media/snail-log.mp4" aria-label="Snail on a log, a looping clip"></video></a>
+    <a class="media" href="snail-log/" style="aspect-ratio: 9 / 16" aria-label="통나무 위 달팽이 자체 페이지"><video muted loop playsinline preload="none" poster="media/snail-log.jpg" data-src="media/snail-log.mp4" aria-label="통나무 위 달팽이 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="snail-log/">“A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</a></h2>
-      <p class="how">It began as the test of a fresh install: an agent made it from this sentence alone in five rounds. It ships with the skill and was worked on after that.</p>
+      <h2><a href="snail-log/">통나무 위 달팽이</a></h2>
+      <p class="says">“A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</p>
+      <p class="how">새로 설치한 스킬을 시험하려고 시작한 작품입니다. 에이전트가 이 문장만으로 다섯 라운드에 걸쳐 만들었고, 스킬에 함께 들어 있으며 그 뒤로도 다듬었습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.">Copy the sentence</button>
-        <a href="media/snail-log.mp4" download="claymation-snail-log.mp4">Download MP4</a>
-        <a href="../stage/?scene=../scenes/snail-log.js&amp;poster=../showcase/media/snail-log.jpg">Open it live</a><a href="../playground/#example=snail-log">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/snail-log.js">The code</a>
+        <button type="button" data-copy="A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.">원문 문장 복사</button>
+        <a href="media/snail-log.mp4" download="claymation-snail-log.mp4">MP4 내려받기</a>
+        <a href="../stage/?scene=../scenes/snail-log.js&amp;poster=../showcase/media/snail-log.jpg">라이브로 열기</a><a href="../playground/#example=snail-log">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/snail-log.js">코드</a>
       </div>
     </div>
   </article>
   <article class="card" id="hello" data-from="example">
-    <a class="media" href="hello/" style="aspect-ratio: 16 / 9" aria-label="HELLO in clay, its own page"><video muted loop playsinline preload="none" poster="media/clay-letters.jpg" data-src="media/clay-letters.mp4" aria-label="HELLO in clay, a looping clip"></video></a>
+    <a class="media" href="hello/" style="aspect-ratio: 16 / 9" aria-label="점토 글자 HELLO 자체 페이지"><video muted loop playsinline preload="none" poster="media/clay-letters.jpg" data-src="media/clay-letters.mp4" aria-label="점토 글자 HELLO 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="hello/">“Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops.”</a></h2>
-      <p class="how">Polished by hand over many rounds. It comes with the skill.</p>
+      <h2><a href="hello/">점토 글자 HELLO</a></h2>
+      <p class="says">“Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops.”</p>
+      <p class="how">여러 라운드에 걸쳐 손으로 다듬었습니다. 스킬에 함께 들어 있습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops.">Copy the sentence</button>
-        <a href="media/clay-letters.mp4" download="claymation-hello.mp4">Download MP4</a>
-        <a href="../stage/?scene=../scenes/clay-letters.js&amp;poster=../showcase/media/clay-letters.jpg">Open it live</a><a href="../playground/#example=clay-letters">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/clay-letters.js">The code</a>
+        <button type="button" data-copy="Rolled clay letters spelling HELLO hop one after another on a craft table, then the clay heart cut from a sheet beside them beats twice. Loops.">원문 문장 복사</button>
+        <a href="media/clay-letters.mp4" download="claymation-hello.mp4">MP4 내려받기</a>
+        <a href="../stage/?scene=../scenes/clay-letters.js&amp;poster=../showcase/media/clay-letters.jpg">라이브로 열기</a><a href="../playground/#example=clay-letters">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/clay-letters.js">코드</a>
       </div>
     </div>
   </article>
   </div>
-  <footer>The clips and the code are MIT licensed, so you can post them anywhere. If you do, a link to <a href="https://github.com/fournarin/claymation">the repo</a> helps people find it.
-    Every shape is made in code, with no downloaded models and no video AI.</footer>
+  <footer>클립과 코드는 MIT 라이선스라 어디에 올려도 됩니다. 올릴 때 <a href="https://github.com/sigco3111/claymation">저장소</a> 링크를 함께 두면 사람들이 찾기 쉽습니다.
+    모든 형체는 코드로 만들어지고, 내려받은 모델도 영상 AI도 쓰지 않습니다.</footer>
 </main>
 <script>
 const copy = async (text) => {
@@ -241,7 +255,7 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   if (!await copy(b.dataset.copy)) return;
   const was = b.dataset.label || (b.dataset.label = b.textContent);
-  b.textContent = b.dataset.done || 'Copied';
+  b.textContent = b.dataset.done || '복사됨';
   clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = was; }, 1600);
 });
 // Clips load and play only while on screen, and not at all for people who ask for less motion (they can tap to play).

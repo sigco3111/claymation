@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>claymation playground: edit a clay scene live</title>
-  <meta name="description" content="Edit a stop-motion clay scene in three.js and watch it re-sculpt in your browser. Remix the demos and share your scene as a link.">
+  <title>claymation 플레이그라운드: 점토 장면을 실시간으로 고치기</title>
+  <meta name="description" content="three.js로 만든 스톱모션 점토 장면을 고치면 브라우저에서 다시 빚어 보여줍니다. 예제를 고쳐 보고 장면을 링크로 공유하세요.">
   <link rel="modulepreload" href="vendor/codemirror.js">
   <style>
+    @import url(../draw/fonts/noto.css);
     @font-face { font-family: Archivo; src: url(../draw/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
     :root { --bg: #f3e7d3; --ink: #2b2422; --soft: #6d5f57; --cream: #fffaf0; --lip: #d9c7a9; --red: #db3f28;
             --line: #e6d4bb; --err: #b8321f; --ok: #4f7a3a;
-            --round: Archivo, system-ui, sans-serif;
+            --round: Archivo, 'Noto Sans KR', system-ui, sans-serif;
             --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
             --split: 50%; }
     * { box-sizing: border-box; }
@@ -100,56 +101,56 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="../">claymation <span>playground</span></a>
-    <select id="example" aria-label="Start from a scene">
-      <option value="" hidden>Your scene</option>
-      <option value="bunny">A hopping bunny</option>
-      <option value="starter">Bird and mushroom</option>
-      <option value="lily-pond">Lily pond</option>
-      <option value="breakfast">Breakfast</option>
-      <option value="balloon-hill">Balloon island</option>
-      <option value="snail-log">Snail on a log</option>
-      <option value="clay-letters">Clay letters</option>
-      <option value="doodle">A drawing that comes alive</option>
+    <a class="brand" href="../">claymation <span>플레이그라운드</span></a>
+    <select id="example" aria-label="장면에서 시작하기">
+      <option value="" hidden>내 장면</option>
+      <option value="bunny">깡총 토끼</option>
+      <option value="starter">새와 버섯</option>
+      <option value="lily-pond">수련 연못</option>
+      <option value="breakfast">아침상</option>
+      <option value="balloon-hill">열기구 섬</option>
+      <option value="snail-log">통나무 위 달팽이</option>
+      <option value="clay-letters">점토 글자</option>
+      <option value="doodle">살아나는 그림</option>
     </select>
-    <label class="toggle" title="Re-sculpt a moment after you stop typing"><input type="checkbox" id="auto" checked> Auto-run</label>
+    <label class="toggle" title="타이핑을 멈추면 잠시 뒤 다시 빚습니다"><input type="checkbox" id="auto" checked> 자동 실행</label>
     <span class="spacer"></span>
-    <button class="btn primary" id="run" type="button">Run <kbd class="wide" id="run-key">Ctrl ↵</kbd></button>
-    <button class="btn" id="share" type="button">Share link</button>
-    <button class="btn" id="page" type="button" title="Copy a whole web page that plays this scene">Copy for a web page</button>
-    <button class="btn" id="download" type="button" title="Save the scene as a .js file">Download</button>
-    <a class="btn wide" href="../showcase/">Films</a>
-    <a class="btn wide" href="https://github.com/fournarin/claymation#readme" target="_blank" rel="noopener">How scenes work</a>
+    <button class="btn primary" id="run" type="button">실행 <kbd class="wide" id="run-key">Ctrl ↵</kbd></button>
+    <button class="btn" id="share" type="button">링크 공유</button>
+    <button class="btn" id="page" type="button" title="이 장면을 재생하는 웹 페이지를 통째로 복사">웹 페이지용 복사</button>
+    <button class="btn" id="download" type="button" title="장면을 .js 파일로 저장">내려받기</button>
+    <a class="btn wide" href="../showcase/">필름</a>
+    <a class="btn wide" href="https://github.com/fournarin/claymation#readme" target="_blank" rel="noopener">장면 만드는 법</a>
   </header>
 
   <main id="work">
-    <section class="pane" id="code" aria-label="Scene code">
+    <section class="pane" id="code" aria-label="장면 코드">
       <div id="editor"></div>
       <pre id="logs" hidden></pre>
-      <div id="status" role="status" aria-live="polite"><span class="dot"></span><span class="msg">Loading the editor…</span><button id="logs-toggle" type="button" aria-expanded="false">Console</button></div>
+      <div id="status" role="status" aria-live="polite"><span class="dot"></span><span class="msg">편집기를 불러오는 중…</span><button id="logs-toggle" type="button" aria-expanded="false">콘솔</button></div>
     </section>
-    <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize the editor" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
-    <section class="pane" id="preview" aria-label="Live preview">
-      <div id="stagebox"><div id="veil"><span>Rolling the clay…</span></div></div>
+    <div id="splitter" role="separator" aria-orientation="vertical" aria-label="편집기 크기 조절" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
+    <section class="pane" id="preview" aria-label="실시간 미리보기">
+      <div id="stagebox"><div id="veil"><span>점토를 빚는 중…</span></div></div>
       <div id="controls">
-        <button class="btn icon" id="play" type="button" aria-label="Pause">❚❚</button>
-        <button class="btn icon" id="back" type="button" aria-label="One frame back" title="One frame back">‹</button>
-        <button class="btn icon" id="next" type="button" aria-label="One frame forward" title="One frame forward">›</button>
-        <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Scene time">
+        <button class="btn icon" id="play" type="button" aria-label="일시정지">❚❚</button>
+        <button class="btn icon" id="back" type="button" aria-label="한 프레임 뒤로" title="한 프레임 뒤로">‹</button>
+        <button class="btn icon" id="next" type="button" aria-label="한 프레임 앞으로" title="한 프레임 앞으로">›</button>
+        <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="장면 시간">
         <span id="clock">0.00s f0</span>
-        <select id="light" aria-label="Light">
-          <option value="">Scene's light</option>
-          <option value="studio">Studio</option>
-          <option value="morning">Morning</option>
-          <option value="golden">Golden hour</option>
-          <option value="overcast">Overcast</option>
-          <option value="rainy">Rainy</option>
-          <option value="night">Night</option>
+        <select id="light" aria-label="조명">
+          <option value="">장면의 조명</option>
+          <option value="studio">스튜디오</option>
+          <option value="morning">아침</option>
+          <option value="golden">노을</option>
+          <option value="overcast">흐림</option>
+          <option value="rainy">비</option>
+          <option value="night">밤</option>
         </select>
-        <label class="toggle" title="Drag the preview to look around the set"><input type="checkbox" id="orbit"> Orbit</label>
-        <button class="btn icon" id="snap" type="button" aria-label="Save a PNG of this frame" title="Save a PNG of this frame">⤓</button>
-        <button class="btn" id="glb" type="button" title="Download the scene as a 3D model (.glb) with its loop, for Blender, game engines and AR viewers">GLB</button>
-        <button class="btn icon" id="full" type="button" aria-label="Full screen" title="Full screen">⛶</button>
+        <label class="toggle" title="미리보기를 끌어 세트를 둘러보세요"><input type="checkbox" id="orbit"> 둘러보기</label>
+        <button class="btn icon" id="snap" type="button" aria-label="이 프레임을 PNG로 저장" title="이 프레임을 PNG로 저장">⤓</button>
+        <button class="btn" id="glb" type="button" title="장면을 루프까지 담은 3D 모델(.glb)로 내려받기. 블렌더, 게임 엔진, AR 뷰어에서 열립니다">GLB</button>
+        <button class="btn icon" id="full" type="button" aria-label="전체 화면" title="전체 화면">⛶</button>
       </div>
     </section>
   </main>

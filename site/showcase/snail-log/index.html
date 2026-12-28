@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snail on a log, in clay: “A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</title>
-  <meta name="description" content="A worked example from claymation, an open-source skill for stop-motion clay in three.js.">
-  <link rel="canonical" href="https://fournarin.github.io/claymation/showcase/snail-log/">
+  <title>통나무 위 달팽이 — 점토로: “A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</title>
+  <meta name="description" content="claymation의 예제 작품입니다. three.js 스톱모션 점토 오픈소스 스킬.">
+  <link rel="canonical" href="https://sigco3111.github.io/claymation/showcase/snail-log/">
   <meta property="og:type" content="video.other">
-  <meta property="og:title" content="Snail on a log, in clay: “A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”">
-  <meta property="og:description" content="A worked example from claymation, an open-source skill for stop-motion clay in three.js.">
-  <meta property="og:url" content="https://fournarin.github.io/claymation/showcase/snail-log/">
-  <meta property="og:image" content="https://fournarin.github.io/claymation/showcase/media/snail-log.jpg">
-  <meta property="og:video" content="https://fournarin.github.io/claymation/showcase/media/snail-log.mp4">
+  <meta property="og:title" content="통나무 위 달팽이 — 점토로: “A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”">
+  <meta property="og:description" content="claymation의 예제 작품입니다. three.js 스톱모션 점토 오픈소스 스킬.">
+  <meta property="og:url" content="https://sigco3111.github.io/claymation/showcase/snail-log/">
+  <meta property="og:image" content="https://sigco3111.github.io/claymation/showcase/media/snail-log.jpg">
+  <meta property="og:video" content="https://sigco3111.github.io/claymation/showcase/media/snail-log.mp4">
   <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <style>
+@import url(../../draw/fonts/noto.css);
 @font-face { font-family: Archivo; src: url(../../draw/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --paper: #f3e7d3; --edge: #e6d7be; --ink: #2b2422; --soft: #6d5f57; --side: 24px; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.5 Archivo, 'Noto Sans KR', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a, button { color: inherit; font: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; } a { text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .bar { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; padding: 18px var(--side); font-weight: 700; }
@@ -36,35 +37,36 @@ h1 { font-size: clamp(56px, 9vw, 132px); padding: 40px 0 20px; } .part { font-si
 .media { display: block; background: var(--edge); border-radius: 6px; overflow: hidden; }
 .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card h2 { margin: 14px 0 0; font-size: 19px; font-weight: 700; line-height: 1.38; text-wrap: pretty; } .card h2 a { text-decoration: none; } .card h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+.says { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); } .how, .off { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; font-size: 15px; font-weight: 700; } .actions a, .actions button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: #2b242244; } .actions :hover { text-decoration-color: currentColor; }
-.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .media.tall { max-width: 440px; }
+.single { max-width: 860px; } .single .card { margin: 0; } .single .card h2 { font-size: 26px; } .single .says { font-size: 18px; } .single .media.tall { max-width: 440px; }
 footer { margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--edge); color: var(--soft); max-width: none; }
 @media (max-width: 520px) { .bar { gap: 0 18px; } .bar .home { font-size: 23px; } }
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Site"><a class="home" href="../../">claymation</a><a href="../">Films</a><a href="../../playground/">Playground</a><a href="https://github.com/fournarin/claymation">GitHub</a></nav>
+<nav class="bar" aria-label="사이트"><a class="home" href="../../">claymation</a><a href="../">필름</a><a href="../../playground/">플레이그라운드</a><a href="https://github.com/sigco3111/claymation">GitHub</a></nav>
 <main class="single">
 
 
   <article class="card" id="snail-log" data-from="example">
-    <a class="media tall" href="../snail-log/" style="aspect-ratio: 9 / 16" aria-label="Snail on a log, its own page"><video muted loop playsinline preload="none" poster="../media/snail-log.jpg" data-src="../media/snail-log.mp4" aria-label="Snail on a log, a looping clip"></video></a>
+    <a class="media tall" href="../snail-log/" style="aspect-ratio: 9 / 16" aria-label="통나무 위 달팽이 자체 페이지"><video muted loop playsinline preload="none" poster="../media/snail-log.jpg" data-src="../media/snail-log.mp4" aria-label="통나무 위 달팽이 반복 재생 클립"></video></a>
     <div class="body">
-      <h2><a href="../snail-log/">“A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</a></h2>
-      <p class="how">It began as the test of a fresh install: an agent made it from this sentence alone in five rounds. It ships with the skill and was worked on after that.</p>
+      <h2><a href="../snail-log/">통나무 위 달팽이</a></h2>
+      <p class="says">“A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.”</p>
+      <p class="how">새로 설치한 스킬을 시험하려고 시작한 작품입니다. 에이전트가 이 문장만으로 다섯 라운드에 걸쳐 만들었고, 스킬에 함께 들어 있으며 그 뒤로도 다듬었습니다.</p>
       
       <div class="actions">
-        <button type="button" data-copy="A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.">Copy the sentence</button>
-        <a href="../media/snail-log.mp4" download="claymation-snail-log.mp4">Download MP4</a>
-        <a href="../../stage/?scene=../scenes/snail-log.js&amp;poster=../showcase/media/snail-log.jpg">Open it live</a><a href="../../playground/#example=snail-log">Change it</a><a href="https://github.com/fournarin/claymation/blob/main/skills/claymation/assets/scenes/snail-log.js">The code</a>
+        <button type="button" data-copy="A clay snail on a mossy log in a little wood pokes out its eye stalks and looks around, then tucks them back. A 4 second loop for a reel.">원문 문장 복사</button>
+        <a href="../media/snail-log.mp4" download="claymation-snail-log.mp4">MP4 내려받기</a>
+        <a href="../../stage/?scene=../scenes/snail-log.js&amp;poster=../showcase/media/snail-log.jpg">라이브로 열기</a><a href="../../playground/#example=snail-log">고쳐 보기</a><a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/scenes/snail-log.js">코드</a>
       </div>
     </div>
   </article>
-  <p class="legend">Make your own with your coding agent:</p>
-  <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">Copy</button></div>
-  <footer>The clips and the code are MIT licensed, so you can post them anywhere. If you do, a link to <a href="https://github.com/fournarin/claymation">the repo</a> helps people find it.
-    Every shape is made in code, with no downloaded models and no video AI.</footer>
+  <p class="legend">코딩 에이전트로 직접 만들어 보세요:</p>
+  <div class="install"><code>npx skills add fournarin/claymation</code><button type="button" data-copy="npx skills add fournarin/claymation">복사</button></div>
+  <footer>클립과 코드는 MIT 라이선스라 어디에 올려도 됩니다. 올릴 때 <a href="https://github.com/sigco3111/claymation">저장소</a> 링크를 함께 두면 사람들이 찾기 쉽습니다.
+    모든 형체는 코드로 만들어지고, 내려받은 모델도 영상 AI도 쓰지 않습니다.</footer>
 </main>
 <script>
 const copy = async (text) => {
@@ -76,7 +78,7 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   if (!await copy(b.dataset.copy)) return;
   const was = b.dataset.label || (b.dataset.label = b.textContent);
-  b.textContent = b.dataset.done || 'Copied';
+  b.textContent = b.dataset.done || '복사됨';
   clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = was; }, 1600);
 });
 // Clips load and play only while on screen, and not at all for people who ask for less motion (they can tap to play).

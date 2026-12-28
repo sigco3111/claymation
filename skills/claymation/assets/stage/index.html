@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clay stage</title>
+  <title>점토 무대</title>
   <!-- Serve this folder over http (file:// blocks modules): npx serve .  or  python3 -m http.server
        Then open  /stage/?scene=../scenes/lily-pond.js   Options: &t=1.5 (hold one frame)  &fps=8  &light=golden
        &orbit (drag to look around)  &nolens  &ui=0 (hide the button)
@@ -29,8 +29,8 @@
 </head>
 <body class="waiting">
   <img id="poster" alt="" hidden>
-  <div id="note">Rolling the clay…</div>
-  <button id="play" type="button" aria-label="Pause" hidden>❚❚</button>
+  <div id="note">점토를 빚는 중…</div>
+  <button id="play" type="button" aria-label="일시정지" hidden>❚❚</button>
   <script type="module">
     import { mountStage } from './stage.js';
     const q = new URLSearchParams(location.search);

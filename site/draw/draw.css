@@ -1,10 +1,11 @@
 /* One sheet of drawing paper under a lamp. The clay stands on it, the words are printed on it, and the buttons sit at
    the bottom edge beside the lumps of clay. --now is the colour in hand (draw.js sets it). */
+@import url(fonts/noto.css);
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --paper: #f3e7d3; --edge: #e6d7be; --ink: #2b2422; --soft: #6d5f57; --now: #db3f28; --side: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); }
-body { margin: 0; color: var(--ink); font: 500 17px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); font: 500 17px/1.5 Archivo, 'Noto Sans KR', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 button, a { color: inherit; font: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 a { text-underline-offset: .2em; text-decoration-thickness: 2px; }

@@ -86,8 +86,8 @@ test('the splitter announces its range and value, and Home and End move it to th
 
 test('the frame buttons have names, pause first and wrap round the ends', () => {
   const html = read('site/playground/index.html'), js = read('site/playground/playground.js');
-  assert.match(html, /<button[^>]*id="back"[^>]*aria-label="One frame back"/);
-  assert.match(html, /<button[^>]*id="next"[^>]*aria-label="One frame forward"/);
+  assert.match(html, /<button[^>]*id="back"[^>]*aria-label="한 프레임 뒤로"/);
+  assert.match(html, /<button[^>]*id="next"[^>]*aria-label="한 프레임 앞으로"/);
   const body = js.match(/function stepFrame\(by\) \{\n([\s\S]*?)\n\}/)[1];
   const step = (frame, by, { seconds = 2, fps = 12, playing = true } = {}) => {
     const scrub = {}, did = [], stage = { clock: { frame }, pause: () => did.push('pause'), shoot: (t) => did.push(Math.round(t * fps)) };
