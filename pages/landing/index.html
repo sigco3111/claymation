@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+  <meta charset="utf-8">
+  <script type="importmap">{"imports":{"three":"../../three-0.162.0/build/three.module.min.js","three/addons/":"../../three-0.162.0/examples/jsm/","../../draw/draw.js":"../../draw/draw.js?v=91fac6b43c","../../draw/film.js":"../../draw/film.js?v=91fac6b43c","../../draw/gift.js":"../../draw/gift.js?v=91fac6b43c","../../draw/keep.js":"../../draw/keep.js?v=91fac6b43c","../../draw/mend.js":"../../draw/mend.js?v=91fac6b43c","../../draw/places.js":"../../draw/places.js?v=91fac6b43c","../../draw/recipe.js":"../../draw/recipe.js?v=91fac6b43c","../../draw/sculptor.js":"../../draw/sculptor.js?v=91fac6b43c","../../draw/sketches.js":"../../draw/sketches.js?v=91fac6b43c","../../draw/sound.js":"../../draw/sound.js?v=91fac6b43c","../../draw/stickers.js":"../../draw/stickers.js?v=91fac6b43c","../../draw/vendor/mp4-muxer.js":"../../draw/vendor/mp4-muxer.js?v=91fac6b43c","../../games/pad-hop/logic.js":"../../games/pad-hop/logic.js?v=91fac6b43c","../../games/pad-hop/scene.js":"../../games/pad-hop/scene.js?v=91fac6b43c","../../games/pad-hop/sound.js":"../../games/pad-hop/sound.js?v=91fac6b43c","../../lib/clayalive.js":"../../lib/clayalive.js?v=91fac6b43c","../../lib/claydoodle.js":"../../lib/claydoodle.js?v=91fac6b43c","../../lib/clayexport.js":"../../lib/clayexport.js?v=91fac6b43c","../../lib/claykit.js":"../../lib/claykit.js?v=91fac6b43c","../../lib/claypost.js":"../../lib/claypost.js?v=91fac6b43c","../../lib/claystage.js":"../../lib/claystage.js?v=91fac6b43c","../../lib/claystickers.js":"../../lib/claystickers.js?v=91fac6b43c","../../lib/claytext.js":"../../lib/claytext.js?v=91fac6b43c","../../lib/index.js":"../../lib/index.js?v=91fac6b43c","../../playground/link.js":"../../playground/link.js?v=91fac6b43c","../../playground/playground.js":"../../playground/playground.js?v=91fac6b43c","../../playground/preview.js":"../../playground/preview.js?v=91fac6b43c","../../playground/vendor/codemirror.js":"../../playground/vendor/codemirror.js?v=91fac6b43c","../../scenes/balloon-hill.js":"../../scenes/balloon-hill.js?v=91fac6b43c","../../scenes/breakfast.js":"../../scenes/breakfast.js?v=91fac6b43c","../../scenes/bunny.js":"../../scenes/bunny.js?v=91fac6b43c","../../scenes/clay-letters.js":"../../scenes/clay-letters.js?v=91fac6b43c","../../scenes/doodle.js":"../../scenes/doodle.js?v=91fac6b43c","../../scenes/lily-pond.js":"../../scenes/lily-pond.js?v=91fac6b43c","../../scenes/snail-log.js":"../../scenes/snail-log.js?v=91fac6b43c","../../scenes/starter.js":"../../scenes/starter.js?v=91fac6b43c","../../stage/stage.js":"../../stage/stage.js?v=91fac6b43c","../../three-0.162.0/build/three.module.min.js":"../../three-0.162.0/build/three.module.min.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/controls/OrbitControls.js":"../../three-0.162.0/examples/jsm/controls/OrbitControls.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/exporters/GLTFExporter.js":"../../three-0.162.0/examples/jsm/exporters/GLTFExporter.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/EffectComposer.js":"../../three-0.162.0/examples/jsm/postprocessing/EffectComposer.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/MaskPass.js":"../../three-0.162.0/examples/jsm/postprocessing/MaskPass.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/OutputPass.js":"../../three-0.162.0/examples/jsm/postprocessing/OutputPass.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/Pass.js":"../../three-0.162.0/examples/jsm/postprocessing/Pass.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/RenderPass.js":"../../three-0.162.0/examples/jsm/postprocessing/RenderPass.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/postprocessing/ShaderPass.js":"../../three-0.162.0/examples/jsm/postprocessing/ShaderPass.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/shaders/CopyShader.js":"../../three-0.162.0/examples/jsm/shaders/CopyShader.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/shaders/OutputShader.js":"../../three-0.162.0/examples/jsm/shaders/OutputShader.js?v=91fac6b43c","../../three-0.162.0/examples/jsm/utils/TextureUtils.js":"../../three-0.162.0/examples/jsm/utils/TextureUtils.js?v=91fac6b43c","../../webpage.js":"../../webpage.js?v=91fac6b43c","../../worker-39051a31d7/draw/places.js":"../../worker-39051a31d7/draw/places.js?v=91fac6b43c","../../worker-39051a31d7/draw/sculptor.js":"../../worker-39051a31d7/draw/sculptor.js?v=91fac6b43c","../../worker-39051a31d7/lib/clayalive.js":"../../worker-39051a31d7/lib/clayalive.js?v=91fac6b43c","../../worker-39051a31d7/lib/claydoodle.js":"../../worker-39051a31d7/lib/claydoodle.js?v=91fac6b43c","../../worker-39051a31d7/lib/claykit.js":"../../worker-39051a31d7/lib/claykit.js?v=91fac6b43c","../../worker-39051a31d7/lib/claystickers.js":"../../worker-39051a31d7/lib/claystickers.js?v=91fac6b43c","../../worker-39051a31d7/lib/claytext.js":"../../worker-39051a31d7/lib/claytext.js?v=91fac6b43c","../../worker-39051a31d7/scenes/balloon-hill.js":"../../worker-39051a31d7/scenes/balloon-hill.js?v=91fac6b43c","../../worker-39051a31d7/scenes/clay-letters.js":"../../worker-39051a31d7/scenes/clay-letters.js?v=91fac6b43c","../../worker-39051a31d7/scenes/doodle.js":"../../worker-39051a31d7/scenes/doodle.js?v=91fac6b43c","../../worker-39051a31d7/scenes/lily-pond.js":"../../worker-39051a31d7/scenes/lily-pond.js?v=91fac6b43c","../../worker-424511922a/draw/places.js":"../../worker-424511922a/draw/places.js?v=91fac6b43c","../../worker-424511922a/draw/sculptor.js":"../../worker-424511922a/draw/sculptor.js?v=91fac6b43c","../../worker-424511922a/lib/clayalive.js":"../../worker-424511922a/lib/clayalive.js?v=91fac6b43c","../../worker-424511922a/lib/claydoodle.js":"../../worker-424511922a/lib/claydoodle.js?v=91fac6b43c","../../worker-424511922a/lib/claykit.js":"../../worker-424511922a/lib/claykit.js?v=91fac6b43c","../../worker-424511922a/lib/claystickers.js":"../../worker-424511922a/lib/claystickers.js?v=91fac6b43c","../../worker-424511922a/lib/claytext.js":"../../worker-424511922a/lib/claytext.js?v=91fac6b43c","../../worker-424511922a/scenes/balloon-hill.js":"../../worker-424511922a/scenes/balloon-hill.js?v=91fac6b43c","../../worker-424511922a/scenes/clay-letters.js":"../../worker-424511922a/scenes/clay-letters.js?v=91fac6b43c","../../worker-424511922a/scenes/doodle.js":"../../worker-424511922a/scenes/doodle.js?v=91fac6b43c","../../worker-424511922a/scenes/lily-pond.js":"../../worker-424511922a/scenes/lily-pond.js?v=91fac6b43c","../../worker-919a7f88ae/draw/places.js":"../../worker-919a7f88ae/draw/places.js?v=91fac6b43c","../../worker-919a7f88ae/draw/sculptor.js":"../../worker-919a7f88ae/draw/sculptor.js?v=91fac6b43c","../../worker-919a7f88ae/lib/clayalive.js":"../../worker-919a7f88ae/lib/clayalive.js?v=91fac6b43c","../../worker-919a7f88ae/lib/claydoodle.js":"../../worker-919a7f88ae/lib/claydoodle.js?v=91fac6b43c","../../worker-919a7f88ae/lib/claykit.js":"../../worker-919a7f88ae/lib/claykit.js?v=91fac6b43c","../../worker-919a7f88ae/lib/claystickers.js":"../../worker-919a7f88ae/lib/claystickers.js?v=91fac6b43c","../../worker-919a7f88ae/lib/claytext.js":"../../worker-919a7f88ae/lib/claytext.js?v=91fac6b43c","../../worker-919a7f88ae/scenes/balloon-hill.js":"../../worker-919a7f88ae/scenes/balloon-hill.js?v=91fac6b43c","../../worker-919a7f88ae/scenes/clay-letters.js":"../../worker-919a7f88ae/scenes/clay-letters.js?v=91fac6b43c","../../worker-919a7f88ae/scenes/doodle.js":"../../worker-919a7f88ae/scenes/doodle.js?v=91fac6b43c","../../worker-919a7f88ae/scenes/lily-pond.js":"../../worker-919a7f88ae/scenes/lily-pond.js?v=91fac6b43c"}}</script>
+  <link rel="modulepreload" href="../../stage/stage.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claystage.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claykit.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claytext.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claydoodle.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claystickers.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/clayalive.js?v=91fac6b43c">
+  <link rel="modulepreload" href="../../lib/claypost.js?v=91fac6b43c">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리틀 웨더: 손에 닿을 듯한 일기예보</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sigco3111.github.io/claymation/pages/landing/">
+  <meta property="og:title" content="리틀 웨더: 손에 닿을 듯한 일기예보">
+  <meta property="og:description" content="내일의 하늘을 작은 점토 세계로 그려 주는 차분한 날씨 앱.">
+  <meta property="og:image" content="https://sigco3111.github.io/claymation/gallery/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="리틀 웨더: 손에 닿을 듯한 일기예보">
+  <meta name="twitter:description" content="내일의 하늘을 작은 점토 세계로 그려 주는 차분한 날씨 앱.">
+  <meta name="twitter:image" content="https://sigco3111.github.io/claymation/gallery/social-preview.jpg">
+  <meta name="description" content="내일의 하늘을 작은 점토 세계로 그려 주는 차분한 날씨 앱.">
+  <!-- A landing page with a live clay scene as its hero. Serve the skill's assets folder over http and open
+       /pages/landing/. Swap the scene for your own in the mountStage call at the bottom. -->
+  <link rel="stylesheet" href="../../draw/fonts/noto.css?v=91fac6b43c">
+  <style>
+    /* The page is dressed like the set: the same sky as the scene's backdrop, rounded type, and buttons and
+       cards that look pressed out of clay (soft top light, a darker lip underneath). */
+    :root {
+      --sky: #9fd3ea; --sky-deep: #7cbcd8; --ink: #2f3a40; --ink-soft: #4f5d64;
+      --cream: #fbf4e8; --red: #e5533d; --red-lip: #b83a28; --grass: #8cc66a; --grass-lip: #5f9a45;
+      --round: Archivo, 'Noto Sans KR', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--sky); }
+    body { margin: 0; color: var(--ink); font: 500 18px/1.55 var(--round); }
+    a { color: inherit; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 5vw, 64px); }
+    .logo { font-weight: 900; font-size: 22px; letter-spacing: -.01em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+    .logo i { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e7c8 0 30%, var(--red) 31%); box-shadow: 0 3px 0 var(--red-lip); }
+    nav a { margin-left: 22px; text-decoration: none; font-weight: 700; color: var(--ink-soft); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 8px; padding: 0 clamp(20px, 5vw, 64px); min-height: min(78vh, 760px); }
+    .hero h1 { font-size: clamp(40px, 5.4vw, 74px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 18px; font-weight: 900; }
+    .hero p { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-soft); max-width: 30ch; margin: 0 0 30px; }
+    .scene { position: relative; height: min(70vh, 640px); min-height: 340px; background: url(hero.webp) center / auto 100% no-repeat; }
+    .scene.live { background: none; }     /* a picture of the island until the island is there */
+    .scene canvas { width: 100%; height: 100%; display: block; }
+
+    /* Anything that moves for more than a few seconds gets a way to stop it. */
+    .toggle { position: absolute; right: 12%; bottom: 10%; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+              background: var(--cream); color: var(--ink); font: 800 15px/1 var(--round); box-shadow: inset 0 2px 0 #fff, 0 4px 0 #d9c8ad, 0 8px 14px #0002; }
+    .toggle:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #fff, 0 1px 0 #d9c8ad; }
+    .toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .btn { display: inline-block; padding: 15px 26px; border-radius: 10px; font-weight: 800; text-decoration: none; margin: 0 10px 10px 0;
+           transition: transform .08s, box-shadow .08s; }
+    .btn.primary { background: var(--red); color: #fff; box-shadow: inset 0 2px 0 #fff4, 0 5px 0 var(--red-lip), 0 9px 18px #0002; }
+    .btn.quiet { background: var(--cream); box-shadow: inset 0 2px 0 #fff, 0 5px 0 #d9c8ad, 0 9px 18px #0001; }
+    .btn:active { transform: translateY(4px); box-shadow: inset 0 2px 0 #fff4, 0 1px 0 var(--red-lip); }
+    .btn:focus-visible, nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 40px clamp(20px, 5vw, 64px) 70px; }
+    .card { background: var(--cream); border-radius: 14px; padding: 26px 26px 22px; }
+    .card h3 { margin: 14px 0 6px; font-size: 21px; font-weight: 900; }
+    .card p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+    .blob { width: 54px; height: 54px; border-radius: 46% 54% 50% 50% / 55% 48% 52% 45%; box-shadow: inset -5px -7px 0 #0002, inset 4px 5px 0 #fff5; }
+    footer { padding: 30px clamp(20px, 5vw, 64px) 40px; color: var(--ink-soft); font-size: 15px; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; min-height: 0; padding-top: 10px; }
+      .hero p { margin-inline: auto; }
+      .scene { height: 62vw; min-height: 300px; order: -1; }
+      .features { grid-template-columns: 1fr; }
+      nav a:not(:last-child) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cm-bar"><span><a href="https://sigco3111.github.io/claymation/">claymation</a>으로 만든 예제 페이지입니다.</span> <button type="button">섬 코드 복사</button> <a href="https://github.com/sigco3111/claymation/blob/main/skills/claymation/assets/pages/landing/index.html">페이지 전체 코드 보기</a></div>
+  <template id="cm-hero">&lt;script type="importmap">{ "imports": {
+  "three": "../../three-0.162.0/build/three.module.min.js",
+  "three/addons/": "../../three-0.162.0/examples/jsm/"
+} }&lt;/script>
+&lt;canvas id="hero" style="display: block; background: #9fd3ea; width: 100%; aspect-ratio: 16 / 9">&lt;/canvas>
+&lt;script type="module">
+  const kit = 'https://cdn.jsdelivr.net/npm/claymation@1.5.0/skills/claymation/assets/';
+  const { mountStage } = await import(kit + 'stage/stage.js');
+  await mountStage({ scene: kit + 'scenes/balloon-hill.js', canvas: document.querySelector('#hero'), clear: true });
+&lt;/script>
+</template>
+  <style>
+    .cm-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 22px; padding: 8px 16px; background: #2b2422; color: #fbf5ea; font: 600 15px/1.4 system-ui, sans-serif; }
+    .cm-bar a { color: inherit; } .cm-bar button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #fbf5ea; color: #2b2422; font: inherit; font-weight: 800; cursor: pointer; }
+  </style>
+  <script>
+    document.querySelector('.cm-bar button').onclick = async (e) => {
+      const b = e.target, code = document.getElementById('cm-hero').content.textContent;
+      try { await navigator.clipboard.writeText(code); b.textContent = '복사했어요. 페이지에 붙여 넣으세요'; } catch { prompt('코드', code); }
+      setTimeout(() => { b.textContent = '섬 코드 복사'; }, 2600);
+    };
+  </script>
+
+  <header>
+    <a class="logo" href="#"><i aria-hidden="true"></i>리틀 웨더</a>
+    <nav><a href="#features">기능</a><a href="#">요금</a><a href="#">내려받기</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>손에 닿을 듯한 일기예보.</h1>
+        <p>리틀 웨더는 내일의 하늘을 작은 점토 세계로 만들어 줍니다. 우산을 챙길지 한눈에 알 수 있어요.</p>
+        <a class="btn primary" href="#">앱 받기</a><a class="btn quiet" href="#features">어떻게 동작하는지 보기</a>
+      </div>
+      <div class="scene" role="img" aria-label="작은 집과 나무, 꽃이 있는 떠 있는 섬 옆으로 점토 열기구가 떠 있고 구름이 흘러갑니다.">
+        <canvas id="hero"></canvas>
+        <button class="toggle" id="toggle" type="button" aria-label="애니메이션 멈추기">❚❚</button>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="card"><div class="blob" style="background:#ffd35c"></div><h3>한눈에 하루 종일</h3><p>해와 구름과 비가 작은 장면으로 찾아와, 1초면 읽힙니다.</p></div>
+      <div class="card"><div class="blob" style="background:var(--sky-deep)"></div><h3>부드러운 알림</h3><p>비가 오기 한 시간 전에 살짝 알려 주고, 이슬비에 사이렌은 울리지 않습니다.</p></div>
+      <div class="card"><div class="blob" style="background:var(--grass)"></div><h3>점토로 만든, 거의</h3><p>모든 하늘은 코드입니다. 브라우저에서 빚고 조명을 넣습니다.</p></div>
+    </section>
+  </main>
+
+  <footer>리틀 웨더는 이 템플릿을 위한 가상의 앱입니다. 문구는 원하는 대로 바꾸세요.</footer>
+
+  <script type="module">
+    import { mountStage } from '../../stage/stage.js';
+    const canvas = document.getElementById('hero');
+    // clear: the paper behind the set is left out, so the island floats on whatever colour the page is.
+    const stage = await mountStage({ scene: '../../scenes/balloon-hill.js', canvas, clear: true, params: new URLSearchParams(location.search) });
+    canvas.parentElement.classList.add('live');
+    // Play only while the hero is on screen, and only if nobody asked for stillness: people who set reduced motion
+    // start on a still frame, and anyone can stop or start it with the button.
+    const button = document.getElementById('toggle');
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true;
+    const apply = () => {
+      (wanted && seen) ? stage.play() : stage.pause();
+      button.textContent = wanted ? '❚❚' : '▶';
+      button.setAttribute('aria-label', wanted ? '애니메이션 멈추기' : '애니메이션 재생');
+    };
+    button.onclick = () => { wanted = !wanted; apply(); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; apply(); }).observe(canvas);
+    apply();
+  </script>
+</body>
+</html>
