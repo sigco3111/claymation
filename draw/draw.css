@@ -35,6 +35,8 @@ header .home { font-weight: 900; font-stretch: 75%; font-size: 25px; margin-righ
 
 .say { position: absolute; z-index: 1; left: var(--side); top: clamp(84px, 15svh, 170px); width: min(46vw, 640px); pointer-events: none; }
 h1 { margin: 0; font-weight: 900; font-stretch: 62.5%; font-size: min(8.3vw, 17svh, 138px); line-height: .88; letter-spacing: -.012em; text-wrap: balance; }
+/* 한글은 라틴 문자보다 글자 폭이 넓어 같은 크기에서는 제목이 화면을 넘칩니다: 한글 제목은 조금 작고 촘촘하게. */
+h1:lang(ko), html[lang="ko"] h1 { font-size: min(5.6vw, 11svh, 92px); line-height: 1.06; letter-spacing: -.035em; word-break: keep-all; }
 .say p { margin: 20px 0 0; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.42; max-width: 31ch; color: var(--soft); }
 /* Once somebody draws, the paper is theirs: the headline steps back to a line and leaves the room. */
 .say h1, .say p { transition: opacity .3s steps(4); } .begun .say h1, .begun .say .what { opacity: 0; }
